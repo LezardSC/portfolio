@@ -170,6 +170,23 @@ export const ALL_PROJECTS = typeset<Project[]>([
 		links: { repo: gh('personal-college') }
 	},
 	{
+		id: 'vod-to-clips',
+		title: 'VOD to Clips',
+		description: {
+			en: 'A Windows and Linux desktop app that turns a Twitch VOD into vertical TikTok and Reels clips. Whisper transcribes the stream and the chat is lined up with the video, then Claude Code agents pick the moments and plan the edit: framing, subtitles, hook, zooms, chat pop-ups. A Python engine validates their choices and does the video work.',
+			fr: 'Une application Windows et Linux qui transforme une VOD Twitch en clips verticaux pour TikTok et Reels. Whisper transcrit le stream, le chat est aligné sur la vidéo, puis des agents Claude Code choisissent les moments et préparent le montage : cadrage, sous-titres, accroche, zooms, chat. Un moteur Python valide leurs choix et fait le travail vidéo.'
+		},
+		summary: {
+			en: 'A desktop app that turns a Twitch VOD into ready-to-post vertical clips with Claude Code.',
+			fr: 'Une application de bureau qui transforme une VOD Twitch en clips verticaux prêts à publier, avec Claude Code.'
+		},
+		date: '2026-10',
+		context: 'personal',
+		domains: ['ai'],
+		tech: ['Rust', 'Tauri', 'TypeScript', 'Python', 'Whisper', 'ffmpeg', 'Claude Code'],
+		links: { repo: gh('vod-to-clips') }
+	},
+	{
 		id: 'portfolio',
 		title: 'Portfolio',
 		description: {
