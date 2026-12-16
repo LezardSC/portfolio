@@ -40,7 +40,6 @@ export const fr: Dict = {
 		contact: 'Contact'
 	},
 	sections: {
-		about: 'À propos de moi',
 		projects: 'Projets',
 		skills: 'Compétences',
 		experience: 'Expérience & Formation',
