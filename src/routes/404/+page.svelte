@@ -44,7 +44,7 @@
 	.code {
 		margin: 0;
 		font-size: 4rem;
-		font-weight: 800;
+		font-weight: 600;
 		line-height: 1;
 		color: var(--accent);
 	}

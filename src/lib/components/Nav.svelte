@@ -132,7 +132,7 @@
 	}
 	.brand {
 		font-size: 1.1875rem;
-		font-weight: 800;
+		font-weight: 600;
 		color: var(--text);
 		text-decoration: none;
 		white-space: nowrap;

@@ -3,7 +3,7 @@
 	import { CONTACT_BRANDS } from '$lib/data/contact-icons';
 	import { ICONS } from '$lib/data/icons';
 	import { logoColor } from '$lib/color';
-	import { THEME_BG } from '$lib/theme';
+	import { LOGO_GROUNDS } from '$lib/theme';
 
 	let { id, size = 28 }: { id: ContactId; size?: number } = $props();
 
@@ -18,8 +18,8 @@
 		height={size}
 		fill="currentColor"
 		aria-hidden="true"
-		style:--logo-dark={brand.dark ? `#${brand.dark}` : logoColor(brand.hex, THEME_BG.dark)}
-		style:--logo-light={logoColor(brand.hex, THEME_BG.light)}
+		style:--logo-dark={brand.dark ? `#${brand.dark}` : logoColor(brand.hex, LOGO_GROUNDS.dark)}
+		style:--logo-light={logoColor(brand.hex, LOGO_GROUNDS.light)}
 	>
 		<path d={brand.path} />
 	</svg>

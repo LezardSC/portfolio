@@ -45,7 +45,7 @@
 	h4 {
 		margin: 0;
 		font-size: 1.25rem;
-		font-weight: 800;
+		font-weight: 600;
 	}
 	.title {
 		margin: 0;

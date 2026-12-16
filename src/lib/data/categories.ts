@@ -7,7 +7,7 @@ import { ICONS } from './icons';
  * label and colour of its card). Add a line here and filters, cards and tiles follow.
  */
 export const DOMAINS = typeset({
-	'low-level': { label: { en: 'Low-level', fr: 'Bas niveau' }, color: '#c2391b', icon: ICONS.chip },
+	'low-level': { label: { en: 'Low-level', fr: 'Bas niveau' }, color: '#8f1743', icon: ICONS.chip },
 	web: { label: { en: 'Web', fr: 'Web' }, color: '#5b3fa0', icon: ICONS.code },
 	devops: { label: { en: 'DevOps', fr: 'DevOps' }, color: '#7a4f10', icon: ICONS.cycle },
 	ai: { label: { en: 'AI', fr: 'IA' }, color: '#0b6e6e', icon: ICONS.sparkles },

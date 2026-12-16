@@ -110,8 +110,7 @@
 		/* 122px from 1271px wide; scales down on narrower desktops so it never overflows. */
 		font-size: min(7.625rem, 9.6vw);
 		line-height: 0.9;
-		font-weight: 900;
-		letter-spacing: -0.055em;
+		font-weight: 600;
 		white-space: nowrap;
 	}
 	.stop {
@@ -129,9 +128,8 @@
 	.role {
 		margin: 0 0 0.875rem;
 		font-size: 1.75rem;
-		font-weight: 800;
+		font-weight: 600;
 		line-height: 1.25;
-		letter-spacing: -0.01em;
 		color: var(--accent);
 	}
 	.pitch {
@@ -272,7 +270,7 @@
 		dd {
 			margin-top: 0.125rem;
 			font-size: 0.9375rem;
-			font-weight: 700;
+			font-weight: 600;
 			line-height: 1.35;
 		}
 		.ctas {

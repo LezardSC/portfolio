@@ -4,7 +4,7 @@
 	import { alternates } from '$lib/seo';
 	import { absoluteUrl } from '$lib/site';
 	import { assetHref } from '$lib/paths';
-	import { THEME_BG } from '$lib/theme';
+	import { THEME_BAR } from '$lib/theme';
 	import Footer from '$lib/components/Footer.svelte';
 	import Nav from '$lib/components/Nav.svelte';
 	import About from '$lib/components/sections/About.svelte';
@@ -37,8 +37,8 @@
 	<meta property="og:locale" content={t.meta.locale} />
 	<meta property="og:locale:alternate" content={t.meta.altLocale} />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="theme-color" media="(prefers-color-scheme: light)" content={THEME_BG.light} />
-	<meta name="theme-color" media="(prefers-color-scheme: dark)" content={THEME_BG.dark} />
+	<meta name="theme-color" media="(prefers-color-scheme: light)" content={THEME_BAR.light} />
+	<meta name="theme-color" media="(prefers-color-scheme: dark)" content={THEME_BAR.dark} />
 </svelte:head>
 
 <a class="skip-link" href="#main">{t.skipToContent}</a>

@@ -82,7 +82,7 @@
 		min-width: 0;
 		margin: 0;
 		font-size: 1.1875rem;
-		font-weight: 800;
+		font-weight: 600;
 		line-height: 1.25;
 	}
 	h4 a {
@@ -175,7 +175,7 @@
 			display: block;
 			margin: 0;
 			font-size: 0.6875rem;
-			font-weight: 700;
+			font-weight: 600;
 			text-transform: uppercase;
 			letter-spacing: 0.07em;
 			color: var(--dfg);
@@ -191,7 +191,6 @@
 		h4 {
 			font-size: 0.94rem;
 			line-height: 1.15;
-			letter-spacing: -0.01em;
 			overflow-wrap: anywhere;
 		}
 		.summary {
@@ -241,7 +240,7 @@
 		}
 		.card :global(.links a) {
 			font-size: 0.8125rem;
-			font-weight: 700;
+			font-weight: 600;
 		}
 		.card :global(.private) {
 			font-size: 0.75rem;

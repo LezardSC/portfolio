@@ -124,12 +124,12 @@
 	}
 	.res {
 		font-size: 0.9375rem;
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--body);
 		white-space: nowrap;
 	}
 	.res.win {
-		font-weight: 800;
+		font-weight: 600;
 		color: var(--accent);
 	}
 	@media (width < 48rem) {

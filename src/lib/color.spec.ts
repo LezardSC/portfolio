@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { contrastRatio, logoColor } from './color';
-import { THEME_BG } from './theme';
+import { LOGO_GROUNDS } from './theme';
 
 describe('contrastRatio', () => {
 	it('is 21 for black on white and 1 for a colour on itself, in any order, # optional', () => {
@@ -12,8 +12,11 @@ describe('contrastRatio', () => {
 
 describe('logoColor', () => {
 	it('keeps a brand colour that stands out, else falls back to the text colour', () => {
-		expect(logoColor('F7DF1E', THEME_BG.dark)).toBe('#F7DF1E'); // JavaScript yellow on dark
-		expect(logoColor('000000', THEME_BG.dark)).toBe('var(--text)'); // Rust black on dark
-		expect(logoColor('F7DF1E', THEME_BG.light)).toBe('var(--text)'); // yellow on light
+		expect(logoColor('F7DF1E', LOGO_GROUNDS.dark)).toBe('#F7DF1E'); // JavaScript yellow on dark
+		expect(logoColor('000000', LOGO_GROUNDS.dark)).toBe('var(--text)'); // Rust black on dark
+		expect(logoColor('F7DF1E', LOGO_GROUNDS.light)).toBe('var(--text)'); // yellow on light
+	});
+	it('needs the colour to stand out on every ground, not just the first', () => {
+		expect(logoColor('777777', ['#ffffff', '#777777'])).toBe('var(--text)');
 	});
 });

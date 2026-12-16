@@ -140,7 +140,7 @@
 	.placeholder span {
 		color: #fff;
 		font-size: clamp(1.25rem, 3vw, 2rem);
-		font-weight: 700;
+		font-weight: 600;
 		text-align: center;
 		text-shadow: 0 2px 12px rgb(0 0 0 / 0.35);
 	}
