@@ -102,7 +102,7 @@ The data files win over the mock-ups' wording, with these decisions:
 
 - Both card sizes show `summary`. `description` is no longer displayed; it stays in the data, because bringing it back is a one-line change.
 - Job points and recommendations keep the full current text, including the title of the IEEE paper and the first sentence of Vincent Tamme's recommendation.
-- New Education entry field values: the 42 certificate, "RNCP Niveau 7 - Expert en Architecture Informatique".
+- The 42 Lyon education entry gains its certificate link: "RNCP Niveau 7 - Expert en Architecture Informatique".
 - Certificate buttons name their certificate ("Voir le certificat RNCP 7", "Voir le certificat CS50"), so each entry needs a label in both languages.
 - Hackathon heading: "Cinq podiums en hackathon" / "Five hackathon podiums", with the count computed from the data. Not "five hackathons": Love Takedown was a sixth, without a podium.
 - The CND's full name is already in the data ("Commissariat au Numérique de Défense").
@@ -114,6 +114,7 @@ Sources are on Jocelyn's computer and are never committed as they are.
 
 - **Portrait:** `Screenshot_20240205_005058_DuckDuckGo.jpg`, cropped to 560×672 at (228, 560), slightly brightened (gamma 1.14, saturation 1.04). It is a screenshot: if Jocelyn finds the original, redo the crop from it. This also closes #50 in that case.
 - **Cheque:** `20240407_191932.jpg`, cropped to 3000×3240 at (0, 200), resized to 1200 wide, loaded lazily.
+- `npm run photo` exports 4:5 crops at 240, 480 and 720px. The portrait is 5:6 and the cheque nearly square, so the script needs a ratio option; it never upscales, so the portrait stops at 560px until there is a better source.
 - Remove all metadata (location included), give width and height, and write alt text in both languages. The portrait is the largest element of the first screen, so it loads eagerly with high priority.
 - Both photos become public with the first push, because the repository is public.
 
