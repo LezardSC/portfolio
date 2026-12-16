@@ -87,12 +87,12 @@
 	h4 {
 		margin: 0;
 		font-size: 1.5rem;
-		font-weight: 800;
+		font-weight: 600;
 		line-height: 1.25;
 	}
 	.org {
 		margin: 0.125rem 0 0.75rem;
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--accent);
 	}
 	.points {
@@ -117,7 +117,7 @@
 		grid-row: span 2;
 		font-size: 3.25rem;
 		line-height: 0.8;
-		font-weight: 800;
+		font-weight: 600;
 		color: var(--accent);
 	}
 	blockquote,
@@ -202,7 +202,7 @@
 			height: 1.25rem;
 			font-size: 1.875rem;
 			line-height: 1;
-			font-weight: 800;
+			font-weight: 600;
 			color: var(--accent);
 		}
 		.rec-label {

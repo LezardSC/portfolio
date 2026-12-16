@@ -96,8 +96,7 @@
 		margin: 0;
 		font-size: 2rem;
 		line-height: 1.15;
-		font-weight: 800;
-		letter-spacing: -0.025em;
+		font-weight: 600;
 	}
 	.title {
 		background-image: linear-gradient(var(--accent), var(--accent));
@@ -112,7 +111,7 @@
 		gap: 0.5rem;
 		margin: 0;
 		font-size: 1rem;
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--accent);
 	}
 	.desc {
@@ -212,7 +211,6 @@
 		}
 		h3 {
 			font-size: 1.4375rem;
-			letter-spacing: -0.02em;
 			color: var(--on-photo);
 		}
 		.title {
@@ -260,7 +258,7 @@
 			color: var(--on-photo-soft);
 		}
 		.footer :global(a) {
-			font-weight: 700;
+			font-weight: 600;
 			color: var(--on-photo);
 		}
 		.footer :global(.private) {

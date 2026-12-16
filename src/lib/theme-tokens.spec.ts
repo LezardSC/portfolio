@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { DOMAIN_IDS, DOMAINS } from './data/categories';
 import { contrastRatio } from './color';
-import { THEME_BG } from './theme';
+import { LOGO_GROUNDS, THEME_BAR, THEME_BG } from './theme';
 
 const read = (path: string) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8');
 const css = read('../app.css');
@@ -34,9 +34,42 @@ describe('theme tokens (src/app.css)', () => {
 	it('uses the same light palette with and without JS', () => {
 		expect(noJsLight).toEqual(light);
 	});
-	it('has THEME_BG (the browser bar colour) equal to --bg', () => {
+	it('has THEME_BG equal to --bg', () => {
 		expect(dark['--bg'].toLowerCase()).toBe(THEME_BG.dark);
 		expect(light['--bg'].toLowerCase()).toBe(THEME_BG.light);
+	});
+	it('has THEME_BAR (the browser bar colour) equal to --brand', () => {
+		expect(dark['--brand']).toBe(THEME_BAR.dark);
+		expect(light['--brand']).toBe(THEME_BAR.light);
+	});
+	it('lists every ground a logo sits on', () => {
+		for (const [t, grounds] of [
+			[dark, LOGO_GROUNDS.dark],
+			[light, LOGO_GROUNDS.light]
+		] as const)
+			for (const name of ['--bg', '--band', '--surface', '--brand-card'])
+				expect(grounds, name).toContain(t[name]);
+	});
+	it.each([
+		['--text', '--bg'],
+		['--text', '--band'],
+		['--text', '--surface'],
+		['--muted', '--bg'],
+		['--muted', '--band'],
+		['--muted', '--surface'],
+		['--accent', '--bg'],
+		['--accent', '--band'],
+		['--accent', '--surface'],
+		['--on-accent', '--accent'],
+		['--on-brand', '--brand'],
+		['--on-brand-soft', '--brand'],
+		['--on-brand-soft', '--brand-tile'],
+		['--text', '--brand-card'],
+		['--muted', '--brand-card'],
+		['--accent', '--brand-card']
+	])('%s reads on %s at 4.5:1 in both themes', (fg, bg) => {
+		for (const t of [dark, light, noJsLight])
+			expect(contrastRatio(t[fg], t[bg])).toBeGreaterThanOrEqual(4.5);
 	});
 });
 

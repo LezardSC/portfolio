@@ -50,8 +50,7 @@
 		/* 46px, or less when the longest word wouldn't fit the column (~0.6em per character). */
 		font-size: min(2.875rem, calc(100cqi / (var(--chars) * 0.6)));
 		line-height: 1.08;
-		font-weight: 800;
-		letter-spacing: -0.035em;
+		font-weight: 600;
 	}
 	.lead {
 		margin: 0.875rem 0 0;
@@ -71,7 +70,6 @@
 		h2 {
 			font-size: 1.8125rem;
 			line-height: 1.05;
-			letter-spacing: -0.03em;
 		}
 		.lead {
 			margin-top: 0.625rem;

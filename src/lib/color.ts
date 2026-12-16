@@ -1,4 +1,4 @@
-/** Below this contrast with the page background, a brand colour is replaced by the text colour. */
+/** Below this contrast with its ground, a brand colour is replaced by the text colour. */
 export const MIN_LOGO_CONTRAST = 2.2;
 
 function luminance(hex: string): number {
@@ -16,7 +16,9 @@ export function contrastRatio(a: string, b: string): number {
 	return (hi + 0.05) / (lo + 0.05);
 }
 
-/** CSS colour for a logo on `bg`: its brand colour, or the theme text colour if it would vanish. */
-export function logoColor(hex: string, bg: string): string {
-	return contrastRatio(hex, bg) >= MIN_LOGO_CONTRAST ? `#${hex}` : 'var(--text)';
+/** CSS colour for a logo: its brand colour, or the text colour if it would vanish on one of `grounds`. */
+export function logoColor(hex: string, grounds: readonly string[]): string {
+	return grounds.every((bg) => contrastRatio(hex, bg) >= MIN_LOGO_CONTRAST)
+		? `#${hex}`
+		: 'var(--text)';
 }

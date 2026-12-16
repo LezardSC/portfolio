@@ -66,7 +66,7 @@
 		flex: none;
 	}
 	strong {
-		font-weight: 700;
+		font-weight: 600;
 	}
 	/* A space at the start of the span would be trimmed. */
 	.times {

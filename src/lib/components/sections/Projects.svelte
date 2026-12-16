@@ -104,7 +104,7 @@
 	.more {
 		margin: 4rem 0 1.5rem;
 		font-size: 1.625rem;
-		font-weight: 800;
+		font-weight: 600;
 	}
 	.show-more {
 		display: flex;

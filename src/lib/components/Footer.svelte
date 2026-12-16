@@ -17,8 +17,8 @@
 
 <style>
 	footer {
-		background: var(--footer-bg);
-		color: var(--footer-text);
+		background: var(--brand);
+		color: var(--on-brand);
 	}
 	.inner {
 		max-width: var(--page-max);
@@ -32,14 +32,14 @@
 	}
 	p {
 		margin: 0;
-		font-weight: 700;
+		font-weight: 600;
 	}
 	a {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.375rem;
 		min-height: 2.75rem;
-		color: var(--footer-text);
+		color: var(--on-brand);
 		font-weight: 600;
 	}
 	a:hover {

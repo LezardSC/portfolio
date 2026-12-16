@@ -151,9 +151,8 @@
 	.address {
 		max-width: 100%;
 		font-size: 1.875rem;
-		font-weight: 800;
+		font-weight: 600;
 		line-height: 1.15;
-		letter-spacing: -0.02em;
 		color: var(--text);
 		text-decoration: none;
 		overflow-wrap: anywhere;
@@ -182,9 +181,8 @@
 	.malt-title {
 		margin: 0;
 		font-size: 1.625rem;
-		font-weight: 800;
+		font-weight: 600;
 		line-height: 1.2;
-		letter-spacing: -0.015em;
 	}
 	.malt-text {
 		margin: 0;
@@ -214,7 +212,7 @@
 		border-radius: var(--radius);
 		color: var(--text);
 		font-size: 1.125rem;
-		font-weight: 700;
+		font-weight: 600;
 		text-decoration: none;
 	}
 	.tile-label {
@@ -326,7 +324,7 @@
 			padding: 0;
 			border: 0;
 			background: none;
-			font-weight: 700;
+			font-weight: 600;
 		}
 		/* The whole card is the link. */
 		.malt-cta::after {
