@@ -1,6 +1,7 @@
 import type { GlanceEntry } from '$lib/glance';
 import type { Lang, Localized } from '$lib/i18n/lang';
 import { typeset } from '$lib/i18n/typography';
+import type { PhotoFile } from '$lib/photo';
 
 // French text may use plain spaces and straight apostrophes: typeset() adds the no-break spaces and ’
 // (docs/content-guide.md). Always give typeset its type, typeset<X[]>(…): it keeps TypeScript's check
@@ -20,10 +21,15 @@ export type Profile = {
 	linkedin: string;
 	github: string;
 	malt: string;
-	/** Paths relative to static/, resolved with assetHref. */
+	/** Path relative to static/, resolved with assetHref. */
 	cv: Record<Lang, string>;
-	photo: string;
-	/** Shows the "Available for work" pill in the Hero. */
+	/** Portrait: hero on desktop, About on phones. */
+	photo: PhotoFile;
+	/** Beside the hackathon results. */
+	hackathonPhoto: PhotoFile & { caption: Localized };
+	/** Logos under the hero on desktop: names as written in the skills data. */
+	stack: string[];
+	/** Shows the availability line in the Hero. */
 	available: boolean;
 };
 
@@ -85,6 +91,28 @@ export const PROFILE = typeset<Profile>({
 	github: 'https://github.com/LezardSC',
 	malt: 'https://www.malt.fr/profile/jocelynrenault',
 	cv: { en: 'cv-en.pdf', fr: 'cv-fr.pdf' },
-	photo: 'photo.jpg',
+	photo: {
+		name: 'portrait',
+		widths: [280, 440, 560],
+		ratio: { w: 5, h: 6 },
+		alt: {
+			en: 'Jocelyn Renault outdoors, with apartment blocks behind',
+			fr: 'Jocelyn Renault, dehors, devant des immeubles'
+		}
+	},
+	hackathonPhoto: {
+		name: 'hackathon',
+		widths: [520, 1040],
+		ratio: { w: 25, h: 27 },
+		alt: {
+			en: 'Jocelyn Renault smiling, holding a trophy and a giant cheque for 4,500 euros',
+			fr: 'Jocelyn Renault, souriant, tient un trophée et un chèque géant de 4 500 euros'
+		},
+		caption: {
+			en: 'Paris Blockchain Week, April 2024: first place with KAYP.',
+			fr: 'Paris Blockchain Week, avril 2024 : première place avec KAYP.'
+		}
+	},
+	stack: ['Rust', 'Python', 'Node.js', 'C', 'Docker'],
 	available: true
 });

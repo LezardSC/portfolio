@@ -14,20 +14,16 @@ export const fr: Dict = {
 		home: 'Aller sur le site en français'
 	},
 	hero: {
-		available: 'Disponible',
+		available: 'Disponible dès maintenant',
 		projects: 'Voir les projets',
 		cv: 'Voir le CV',
 		malt: 'Profil Malt',
 		maltShort: 'Malt',
-		glance: 'En bref',
 		glanceText: {
 			tally: '{wins}, {podiums}',
 			wins: { one: '{n} victoire', other: '{n} victoires' },
 			podiums: { one: '{n} podium', other: '{n} podiums' }
 		}
-	},
-	about: {
-		photoAlt: 'Photo de Jocelyn Renault'
 	},
 	common: {
 		readMore: 'Lire la suite',

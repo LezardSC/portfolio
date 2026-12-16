@@ -46,9 +46,6 @@
 	--brand-rule: #7a3450;
 	--brand-tile: #64203b;
 	--brand-card: #1d0a11;
-	--ok: #86dda5;
-	--ok-dot: #4cc377;
-	--ok-ring: rgb(76 195 119 / 0.2);
 	--malt-tile: #54202f;
 	/* Phone project tiles: domain colour at --tile-pct over --tile-base; labels mixed --tile-fg with white. */
 	--tile-base: #1d0a11;
@@ -84,9 +81,6 @@
 	--brand-rule: #9c4a67;
 	--brand-tile: #86294c;
 	--brand-card: #ffffff;
-	--ok: #1f6b3a;
-	--ok-dot: #2e8b4e;
-	--ok-ring: rgb(46 139 78 / 0.16);
 	--malt-tile: #ffedec;
 	--tile-base: #ffffff;
 	--tile-pct: 11%;
@@ -117,9 +111,6 @@
 		--brand-rule: #9c4a67;
 		--brand-tile: #86294c;
 		--brand-card: #ffffff;
-		--ok: #1f6b3a;
-		--ok-dot: #2e8b4e;
-		--ok-ring: rgb(46 139 78 / 0.16);
 		--malt-tile: #ffedec;
 		--tile-base: #ffffff;
 		--tile-pct: 11%;

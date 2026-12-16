@@ -1,8 +1,11 @@
 /** Pure planning for `npm run photo`: which files to write from a source photo, never upscaling. */
 
-/** Output widths (4:5 portrait): 240 = 1x, 480 = 2x, 720 = 3x of the 240×300 slot. */
+export type Ratio = { w: number; h: number };
+export type PhotoOptions = { name?: string; ratio?: Ratio; widths?: readonly number[] };
+
+/** Default output widths (4:5 portrait). */
 export const PHOTO_WIDTHS = [240, 480, 720] as const;
-export const PHOTO_RATIO = { w: 4, h: 5 } as const;
+export const PHOTO_RATIO: Ratio = { w: 4, h: 5 };
 export const PHOTO_FORMATS = [
 	{ format: 'avif', ext: 'avif' },
 	{ format: 'webp', ext: 'webp' },
@@ -16,13 +19,13 @@ export type PhotoOutput = {
 	format: (typeof PHOTO_FORMATS)[number]['format'];
 };
 
-/** The largest centred 4:5 rectangle of the source. */
-export function cropBox(srcW: number, srcH: number) {
+/** The largest centred rectangle of the source with this ratio. */
+export function cropBox(srcW: number, srcH: number, ratio: Ratio = PHOTO_RATIO) {
 	let width = srcW;
-	let height = Math.round((srcW * PHOTO_RATIO.h) / PHOTO_RATIO.w);
+	let height = Math.round((srcW * ratio.h) / ratio.w);
 	if (height > srcH) {
 		height = srcH;
-		width = Math.round((srcH * PHOTO_RATIO.w) / PHOTO_RATIO.h);
+		width = Math.round((srcH * ratio.w) / ratio.h);
 	}
 	return {
 		left: Math.floor((srcW - width) / 2),
@@ -32,18 +35,22 @@ export function cropBox(srcW: number, srcH: number) {
 	};
 }
 
-export function planPhoto(srcW: number, srcH: number) {
-	const crop = cropBox(srcW, srcH);
+export function planPhoto(
+	srcW: number,
+	srcH: number,
+	{ name = 'photo', ratio = PHOTO_RATIO, widths = PHOTO_WIDTHS }: PhotoOptions = {}
+) {
+	const crop = cropBox(srcW, srcH, ratio);
 	const outputs: PhotoOutput[] = [];
 	const skipped: number[] = [];
-	for (const width of PHOTO_WIDTHS) {
+	for (const width of widths) {
 		if (width > crop.width) {
 			skipped.push(width);
 			continue;
 		}
-		const height = Math.round((width * PHOTO_RATIO.h) / PHOTO_RATIO.w);
+		const height = Math.round((width * ratio.h) / ratio.w);
 		for (const { format, ext } of PHOTO_FORMATS) {
-			outputs.push({ file: `photo-${width}.${ext}`, width, height, format });
+			outputs.push({ file: `${name}-${width}.${ext}`, width, height, format });
 		}
 	}
 	return { crop, outputs, skipped, reachesRetina: skipped.length === 0 };

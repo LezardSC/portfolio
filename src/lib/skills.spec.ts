@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { nextTab, panelHidden, logoId, logoSprite, shownGroups, spriteVersion } from './skills';
+import {
+	findSkills,
+	nextTab,
+	panelHidden,
+	logoId,
+	logoSprite,
+	shownGroups,
+	spriteVersion
+} from './skills';
 
 describe('nextTab', () => {
 	it('moves down and up, wrapping at both ends', () => {
@@ -89,5 +97,20 @@ describe('skill logos sprite', () => {
 	it('versions the sprite URL by its content, so a changed logo is not served from cache', () => {
 		expect(spriteVersion(groups)).toBe(spriteVersion(groups));
 		expect(spriteVersion(groups)).not.toBe(spriteVersion([groups[1]]));
+	});
+});
+
+describe('findSkills', () => {
+	const skill = (name: string) => ({ name, logo: { id: name, hex: '000000' } });
+	const group = { icon: '', title: { en: '', fr: '' }, description: { en: '', fr: '' } };
+	const groups = [
+		{ ...group, id: 'a', skills: [skill('Rust')] },
+		{ ...group, id: 'b', skills: [skill('Python'), skill('Rust')] }
+	];
+	it('returns the named skills in the order asked, whatever their group', () => {
+		expect(findSkills(['Python', 'Rust'], groups).map((s) => s.name)).toEqual(['Python', 'Rust']);
+	});
+	it('rejects a name that is in no group', () => {
+		expect(() => findSkills(['Cobol'], groups)).toThrow('unknown skill: Cobol');
 	});
 });

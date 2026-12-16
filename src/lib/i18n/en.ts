@@ -16,21 +16,17 @@ export const en = {
 		home: 'Go to the site in English'
 	},
 	hero: {
-		available: 'Available for work',
+		available: 'Available now',
 		projects: 'See projects',
 		cv: 'View CV',
 		malt: 'Malt profile',
 		maltShort: 'Malt',
-		glance: 'At a glance',
 		/** "At a glance" hackathon tally, counted from the data. */
 		glanceText: {
 			tally: '{wins}, {podiums}',
 			wins: { one: '{n} win', other: '{n} wins' },
 			podiums: { one: '{n} podium', other: '{n} podiums' }
 		}
-	},
-	about: {
-		photoAlt: 'Photo of Jocelyn Renault'
 	},
 	/** Shared toggle labels for folded text. */
 	common: {
