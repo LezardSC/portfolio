@@ -90,32 +90,38 @@
 		list-style: none;
 	}
 	.large {
-		/* 20rem rather than the canvas's 23.75rem: same 2 columns at 1440px, and still 2 at 1024px. */
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-		/* Every row as tall as the tallest card, so all featured cards have the same size; each
-		   card pins its footer (techs + link) to the bottom, so footers line up too. */
-		grid-auto-rows: 1fr;
-		gap: 3.5rem 2rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 3rem 2.5rem;
 	}
 	.small {
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.875rem), 1fr));
-		gap: 1rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2.5rem 2rem;
+	}
+	@media (width < 60rem) {
+		.large {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.small {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 	.more {
-		margin: 4rem 0 1.5rem;
-		font-size: 1.625rem;
-		font-weight: 600;
+		margin: 3.5rem 0 2rem;
+		padding-top: 3rem;
+		border-top: 2px solid var(--rule);
+		font-size: 2rem;
 	}
 	.show-more {
 		display: flex;
 		justify-content: center;
 		width: min(100%, 22rem);
-		margin: 3rem auto 0;
+		min-height: 3.25rem;
+		margin: 3.5rem auto 0;
+		font-size: 1.125rem;
 	}
 	@media (width < 48rem) {
 		.large {
 			grid-template-columns: minmax(0, 1fr);
-			grid-auto-rows: auto;
 			gap: 0.875rem;
 		}
 		.small {
@@ -124,7 +130,9 @@
 		}
 		.more {
 			margin: 2rem 0 1.375rem;
-			font-size: 1.3125rem;
+			padding-top: 0;
+			border-top: 0;
+			font-size: 1.4375rem;
 		}
 		.show-more {
 			width: 100%;

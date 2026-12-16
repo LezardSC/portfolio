@@ -7,6 +7,7 @@ import {
 	mediaIssues,
 	NO_FILTERS,
 	primaryLink,
+	projectMeta,
 	shouldPlayVideo,
 	sortProjects,
 	splitProjects,
@@ -228,5 +229,24 @@ describe('splitProjects', () => {
 	});
 	it('defaults to LARGE_COUNT big cards', () => {
 		expect(splitProjects(n(LARGE_COUNT + 2)).large).toHaveLength(LARGE_COUNT);
+	});
+});
+
+describe('projectMeta', () => {
+	it('describes a project as domain, year, context', () => {
+		expect(
+			projectMeta(make({ id: 'p', date: '2026-05' }), {
+				domain: 'Bas niveau',
+				context: 'Personnel'
+			})
+		).toBe('Bas niveau, 2026, personnel');
+	});
+	it('names the company instead of the context', () => {
+		expect(
+			projectMeta(make({ id: 'p', date: '2025-07', company: 'Sogeti (Capgemini)' }), {
+				domain: 'IA',
+				context: 'Professionnel'
+			})
+		).toBe('IA, 2025, Sogeti (Capgemini)');
 	});
 });

@@ -25,8 +25,9 @@ export type Media =
 export type Project = {
 	id: string;
 	title: string;
+	/** The long version: kept here, not shown on the site. */
 	description: Localized;
-	/** One sentence for the small cards on desktop, and every card on phones (instead of the description). */
+	/** One sentence, shown on every card. */
 	summary: Localized;
 	/** 'YYYY-MM' */
 	date: string;
@@ -45,6 +46,12 @@ export type Project = {
 /** A project's main domain: the first of its list. It sets the card icon, label and colour; filters still match every domain. */
 export function mainDomain(p: Project): Domain {
 	return p.domains[0];
+}
+
+/** "Low-level, 2026, personal": the line under a card's title; the company replaces the context. */
+export function projectMeta(project: Project, labels: { domain: string; context: string }): string {
+	const year = project.date.slice(0, 4);
+	return [labels.domain, year, project.company ?? labels.context.toLowerCase()].join(', ');
 }
 
 export type Filters = { context: Context | 'all'; domain: Domain | 'all' };

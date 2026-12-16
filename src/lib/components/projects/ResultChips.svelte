@@ -5,7 +5,7 @@
 	import { fill } from '$lib/i18n/format';
 	import Icon from '../Icon.svelte';
 
-	/** Big desktop cards only. The project's hackathon results (projectResults); nothing when empty. */
+	/** Desktop cards only. The project's hackathon results (projectResults); nothing when empty. */
 	let { results, t }: { results: Hackathon[]; t: Dict['projects'] } = $props();
 
 	const chips = $derived(placements(results));
@@ -17,12 +17,11 @@
 		{#each chips as chip (chip.medal)}
 			<li
 				class="chip"
-				class:win={chip.medal === 1}
 				title={chip.results
 					.map((h) => fill(t.resultItem, { event: h.event, year: yearOf(h.date) }))
 					.join(', ')}
 			>
-				<Icon path={chip.medal === 1 ? ICONS.trophy : ICONS.medal} size={14} stroke={2} />
+				<Icon path={chip.medal === 1 ? ICONS.trophy : ICONS.medal} size={16} stroke={2} />
 				<span
 					>{prefix}<strong
 						>{t.places[chip.medal]}{#if chip.results.length > 1}<span class="times"
@@ -47,22 +46,17 @@
 	.chip {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.3125rem;
-		padding: 0.25rem 0.625rem;
-		border-radius: 999px;
-		background: var(--tag);
-		color: var(--body);
-		font-size: 0.8125rem;
-		font-weight: 500;
-		line-height: 1.2;
+		gap: 0.5rem;
+		padding: 0.3125rem 0.75rem;
+		border-radius: var(--radius-sm);
+		background: var(--band);
+		color: var(--text);
+		font-size: 1rem;
+		line-height: 1.3;
 		white-space: nowrap;
 	}
-	.chip.win {
-		background: var(--tint);
-		/* Plain accent on the tint is 4.33:1 in light; a touch of text colour makes it 4.84:1. */
-		color: color-mix(in srgb, var(--accent) 92%, var(--text));
-	}
 	.chip :global(svg) {
+		color: var(--accent);
 		flex: none;
 	}
 	strong {

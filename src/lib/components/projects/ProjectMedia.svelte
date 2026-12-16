@@ -3,11 +3,17 @@
 	import { assetHref } from '$lib/paths';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { DOMAINS } from '$lib/data/categories';
 	import { DESKTOP_QUERY, PHONE_QUERY } from '$lib/breakpoints';
-	import { mainDomain, primaryLink, shouldPlayVideo, type Project } from '$lib/projects';
+	import { primaryLink, shouldPlayVideo, type Project } from '$lib/projects';
 
-	let { project }: { project: Project } = $props();
+	let {
+		project,
+		still = false
+	}: {
+		project: Project;
+		/** Never play the video: show its poster. */
+		still?: boolean;
+	} = $props();
 
 	const href = $derived(primaryLink(project));
 	const media = $derived(project.media);
@@ -23,11 +29,12 @@
 	let failed = $state(false);
 
 	const play = $derived(
-		shouldPlayVideo({
-			desktop: desktop.current,
-			reducedMotion: prefersReducedMotion.current,
-			inView
-		})
+		!still &&
+			shouldPlayVideo({
+				desktop: desktop.current,
+				reducedMotion: prefersReducedMotion.current,
+				inView
+			})
 	);
 
 	$effect(() => {
@@ -79,7 +86,7 @@
 				></video>
 			{/if}
 		{:else}
-			<div class="placeholder" style:--dc={DOMAINS[mainDomain(project)].color}>
+			<div class="placeholder" aria-hidden="true">
 				<span>{project.title}</span>
 			</div>
 		{/if}
@@ -106,7 +113,9 @@
 		display: block;
 		aspect-ratio: 16 / 9;
 		overflow: hidden;
-		background: var(--border);
+		border: 1px solid var(--rule);
+		border-radius: var(--radius-lg);
+		background: var(--band);
 		/* The placeholder title inside the link must not be underlined. */
 		text-decoration: none;
 	}
@@ -130,19 +139,16 @@
 		place-items: center;
 		height: 100%;
 		padding: 1rem;
-		/* From the main domain colour (the one intended visual change of M11). */
-		background: linear-gradient(
-			135deg,
-			color-mix(in srgb, var(--dc) 80%, #ffffff),
-			color-mix(in srgb, var(--dc) 60%, #000000)
-		);
+		background: var(--brand);
 	}
 	.placeholder span {
-		color: #fff;
-		font-size: clamp(1.25rem, 3vw, 2rem);
+		color: var(--on-brand-soft);
+		font-family: var(--font-title);
+		font-size: 2.125rem;
 		font-weight: 600;
+		line-height: 1.08;
+		letter-spacing: -0.01em;
 		text-align: center;
-		text-shadow: 0 2px 12px rgb(0 0 0 / 0.35);
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.frame {
