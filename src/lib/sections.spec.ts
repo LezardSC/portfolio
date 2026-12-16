@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { isAtBottom, savePendingSection, sectionInView, takePendingSection } from './sections';
+import {
+	isAtBottom,
+	savePendingSection,
+	sectionInView,
+	SECTIONS,
+	takePendingSection
+} from './sections';
+
+it('shows projects first, then about', () => {
+	expect(SECTIONS).toEqual(['projects', 'about', 'experience', 'skills', 'contact']);
+});
 
 describe('pending section hand-off', () => {
 	const memory = () => {
@@ -14,6 +24,12 @@ describe('pending section hand-off', () => {
 		throw new Error('blocked');
 	};
 	const broken = { getItem: fail, setItem: fail, removeItem: fail };
+
+	it.each(SECTIONS)('hands %s over to the other language', (id) => {
+		const s = memory();
+		savePendingSection(() => s, id);
+		expect(takePendingSection(() => s)).toBe(id);
+	});
 
 	it('returns the saved section once, then nothing', () => {
 		const s = memory();
@@ -47,21 +63,21 @@ describe('pending section hand-off', () => {
 });
 
 // Viewport-relative tops of each section, as getBoundingClientRect().top reports them.
-const tops = (about: number) => ({
-	about,
-	projects: about + 800,
-	experience: about + 3000,
-	skills: about + 3600,
-	contact: about + 4200
+const tops = (projects: number) => ({
+	projects,
+	about: projects + 2200,
+	experience: projects + 3000,
+	skills: projects + 3600,
+	contact: projects + 4200
 });
 
 describe('sectionInView', () => {
-	it('is null on the hero, before About reaches the nav', () => {
+	it('is null on the hero, before Projects reaches the nav', () => {
 		expect(sectionInView(tops(300), 56)).toBeNull();
 	});
 	it('is the last section whose top reached the nav, sub-pixel offsets included', () => {
-		expect(sectionInView(tops(56.5), 56)).toBe('about');
-		expect(sectionInView(tops(-1000), 56)).toBe('projects');
+		expect(sectionInView(tops(56.5), 56)).toBe('projects');
+		expect(sectionInView(tops(-2400), 56)).toBe('about');
 	});
 	it('is the last section at the bottom of the page, where a short Contact never reaches the nav', () => {
 		expect(sectionInView(tops(-3700), 56, true)).toBe('contact');

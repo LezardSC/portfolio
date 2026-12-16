@@ -8,7 +8,7 @@
 	--font-title: 'Zilla Slab', Rockwell, Georgia, serif;
 	/* Page column: content width and side padding (1.25rem on phones). */
 	--page-max: 77.5rem;
-	--gutter: 2.5rem;
+	--gutter: 1.5rem;
 	/* Phone photo cards (ProjectCardLarge): light text over a dark veil, in both themes. */
 	--photo-veil: #1d0a11;
 	--photo-tag: rgb(255 255 255 / 0.16);
@@ -231,7 +231,7 @@ main:focus {
 	border: 2px solid var(--accent);
 	border-radius: var(--radius);
 	background: transparent;
-	color: var(--accent);
+	color: var(--btn-text, var(--accent));
 	font: inherit;
 	font-size: 1rem;
 	font-weight: 600;
@@ -245,12 +245,50 @@ main:focus {
 }
 .btn-primary,
 .btn:hover {
-	background: var(--accent);
+	border-color: var(--btn-fill, var(--accent));
+	background: var(--btn-fill, var(--accent));
 	color: var(--on-accent);
 }
 .btn-primary:hover {
 	background: transparent;
-	color: var(--accent);
+	color: var(--btn-text, var(--accent));
+}
+
+/* Band and section titles that span the page. */
+.section-title {
+	margin: 0;
+	font-size: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+/* Band grounds (Band.svelte). The brand one remaps the colour tokens, so what it holds needs no
+   styles of its own; .tone-card puts the page's colours back on a card inside it. */
+.tone-tint {
+	background: var(--band);
+}
+.tone-brand {
+	--text: var(--on-brand);
+	--body: var(--on-brand);
+	--muted: var(--on-brand-soft);
+	--accent: var(--on-brand-soft);
+	--on-accent: var(--brand);
+	--rule: var(--brand-rule);
+	--btn-text: var(--on-brand);
+	--btn-fill: var(--on-brand);
+	background: var(--brand);
+	color: var(--text);
+}
+.tone-card {
+	--text: var(--page-text);
+	--body: var(--page-text);
+	--muted: var(--page-muted);
+	--accent: var(--page-accent);
+	--on-accent: var(--page-on-accent);
+	--rule: var(--page-rule);
+	--btn-text: initial;
+	--btn-fill: initial;
+	border-radius: var(--radius-lg);
+	background: var(--brand-card);
+	color: var(--text);
 }
 
 /* Brand logos (skills, contact): colour per theme, computed by logoColor into the inline
@@ -275,6 +313,9 @@ main:focus {
 	}
 	body {
 		font-size: 1.0625rem;
+	}
+	.section-title {
+		font-size: 2rem;
 	}
 	.btn {
 		padding: 0 1rem;

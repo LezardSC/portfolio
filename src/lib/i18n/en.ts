@@ -37,7 +37,6 @@ export const en = {
 		readMore: 'Read more',
 		showLess: 'Show less'
 	},
-	navCv: 'CV',
 	navLabel: 'Main',
 	skipToContent: 'Skip to content',
 	/** Screen-reader suffix for links that open in a new tab. */
@@ -119,6 +118,7 @@ export const en = {
 	},
 	langSwitch: {
 		label: 'Version française',
+		name: 'Français',
 		short: 'FR'
 	}
 };

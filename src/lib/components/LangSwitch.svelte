@@ -39,12 +39,12 @@
 	{href}
 	hreflang={target}
 	lang={target}
-	aria-label={`${t.short} – ${t.label}`}
+	aria-label={`${t.short} – ${t.name}`}
 	title={t.label}
 	data-sveltekit-reload
 	{onclick}
 >
-	{t.short}
+	<span class="name">{t.name}</span><span class="short">{t.short}</span>
 </a>
 
 <style>
@@ -54,15 +54,27 @@
 		min-width: 2.75rem;
 		height: 2.75rem;
 		padding: 0 0.5rem;
-		border: 1px solid var(--rule);
-		border-radius: var(--radius-sm);
-		background: transparent;
 		color: var(--text);
-		font-weight: 600;
-		font-size: 0.85rem;
-		text-decoration: none;
 	}
 	.lang:hover {
-		border-color: var(--accent);
+		color: var(--accent);
+	}
+	.short {
+		display: none;
+	}
+	@media (width < 48rem) {
+		.lang {
+			border: 1px solid var(--rule);
+			border-radius: var(--radius-sm);
+			font-size: 0.85rem;
+			font-weight: 600;
+			text-decoration: none;
+		}
+		.name {
+			display: none;
+		}
+		.short {
+			display: inline;
+		}
 	}
 </style>

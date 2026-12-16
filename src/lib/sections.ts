@@ -1,5 +1,5 @@
 /** Page sections after the hero, in display and nav order. */
-export const SECTIONS = ['about', 'projects', 'experience', 'skills', 'contact'] as const;
+export const SECTIONS = ['projects', 'about', 'experience', 'skills', 'contact'] as const;
 export type SectionId = (typeof SECTIONS)[number];
 
 type SessionStore = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -55,12 +55,4 @@ export function sectionInView(
 /** Whether the page is scrolled to its end, within 2px for sub-pixel and zoom rounding. */
 export function isAtBottom(scrollY: number, viewportHeight: number, pageHeight: number): boolean {
 	return scrollY + viewportHeight >= pageHeight - 2;
-}
-
-/**
- * Characters in the longest word of a title. Section titles shrink below their design size only
- * when this word wouldn't fit the narrow title column (see Section.svelte).
- */
-export function longestWordLength(text: string): number {
-	return Math.max(0, ...text.split(/\s+/).map((w) => [...w].length));
 }

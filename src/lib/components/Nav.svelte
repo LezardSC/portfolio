@@ -1,10 +1,8 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
-	import { base } from '$app/paths';
 	import { PROFILE } from '$lib/data/profile';
 	import type { Dict, Lang } from '$lib/i18n';
 	import { PHONE_QUERY } from '$lib/breakpoints';
-	import { assetHref } from '$lib/paths';
 	import { SECTIONS, type SectionId } from '$lib/sections';
 	import { currentSection } from '$lib/sections-dom';
 	import LangSwitch from './LangSwitch.svelte';
@@ -19,7 +17,7 @@
 	let list: HTMLElement;
 	const links: Partial<Record<SectionId, HTMLAnchorElement>> = {};
 
-	/** The orange bar under the active link: it slides from one link to the next. */
+	/** The bar under the active link: it slides from one link to the next. */
 	let bar = $state({ x: 0, y: 0, w: 0, shown: false, slide: false });
 	/** Moves the bar under the active link; slides only when it was already under another one. */
 	function place(slide: boolean) {
@@ -59,8 +57,8 @@
 			});
 		};
 		active = currentSection();
-		// Narrowing to the phone layout hides the section links and CV button: if focus was on
-		// one, move it to the Contact button instead of dropping it on <body>.
+		// Narrowing to the phone layout hides the section links: if focus was on one,
+		// move it to the Contact button instead of dropping it on <body>.
 		const phone = matchMedia(PHONE_QUERY);
 		const onPhone = () => {
 			if (phone.matches && focused && !focused.checkVisibility()) contact.focus();
@@ -82,7 +80,7 @@
 	});
 </script>
 
-<header class="nav" onfocusin={focusin} onfocusout={focusout}>
+<header class="nav tone-brand" onfocusin={focusin} onfocusout={focusout}>
 	<a class="brand" href="#hero">{PROFILE.name}</a>
 	<nav aria-label={t.navLabel}>
 		<ul role="list" bind:this={list}>
@@ -106,12 +104,6 @@
 	<div class="actions">
 		<ThemeToggle t={t.theme} />
 		<LangSwitch {lang} t={t.langSwitch} />
-		<a
-			class="btn btn-primary cv"
-			href={assetHref(base, PROFILE.cv[lang])}
-			target="_blank"
-			rel="noopener noreferrer">{t.navCv} <span class="sr-only">{t.newTab}</span></a
-		>
 		<a class="btn btn-primary contact" bind:this={contact} href="#contact">{t.nav.contact}</a>
 	</div>
 </header>
@@ -126,11 +118,10 @@
 		align-items: center;
 		gap: 1rem;
 		padding: 0 max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter)));
-		background: color-mix(in srgb, var(--bg) 86%, transparent);
-		backdrop-filter: blur(14px);
-		border-bottom: 1px solid var(--rule);
 	}
+	/* Phones only: on desktop the hero holds the name. */
 	.brand {
+		display: none;
 		font-size: 1.1875rem;
 		font-weight: 600;
 		color: var(--text);
@@ -145,11 +136,9 @@
 	}
 	ul {
 		display: flex;
-		gap: 1.5rem;
-		/* Centred by auto margins, not justify-content: when the links overflow, the margins drop to
-		   0 and the row overflows to the right, where it can still be scrolled. */
+		gap: 1.875rem;
 		width: max-content;
-		margin: 0 auto;
+		margin: 0;
 		padding: 0;
 		list-style: none;
 		white-space: nowrap;
@@ -159,8 +148,6 @@
 		align-items: center;
 		min-height: 2.5rem;
 		color: var(--text);
-		font-size: 1rem;
-		font-weight: 500;
 		text-decoration: none;
 	}
 	nav a:hover {
@@ -196,11 +183,6 @@
 		align-items: center;
 		gap: 0.5rem;
 	}
-	.cv {
-		min-height: 2.75rem;
-		padding: 0 1.125rem;
-		font-size: 0.9375rem;
-	}
 	.contact {
 		display: none;
 		min-height: 2.75rem;
@@ -213,13 +195,12 @@
 			justify-content: space-between;
 			gap: 0.5rem;
 			padding: 0 var(--gutter);
-			background: color-mix(in srgb, var(--bg) 92%, transparent);
 		}
 		.brand {
+			display: block;
 			font-size: 1.125rem;
 		}
-		nav,
-		.cv {
+		nav {
 			display: none;
 		}
 		.actions {

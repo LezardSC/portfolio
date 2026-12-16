@@ -71,14 +71,19 @@
 		place-items: center;
 		width: 2.75rem;
 		height: 2.75rem;
-		border: 1px solid var(--rule);
+		border: 0;
 		border-radius: var(--radius-sm);
 		background: transparent;
 		color: var(--text);
 		cursor: pointer;
 	}
 	.icon-btn:hover {
-		border-color: var(--accent);
+		color: var(--accent);
+	}
+	@media (width < 48rem) {
+		.icon-btn {
+			border: 1px solid var(--rule);
+		}
 	}
 	/* Correct icon and label from first paint: keyed on the html[data-theme] the inline
 	   no-flash script sets, with a prefers-color-scheme fallback for no-JS.

@@ -8,7 +8,7 @@
 	const year = new Date().getFullYear();
 </script>
 
-<footer>
+<footer class="tone-brand">
 	<div class="inner">
 		<p>© {year} {PROFILE.name}</p>
 		<a href="#hero">{t.backToTop} <span aria-hidden="true">↑</span></a>
@@ -16,15 +16,12 @@
 </footer>
 
 <style>
-	footer {
-		background: var(--brand);
-		color: var(--on-brand);
-	}
 	.inner {
 		max-width: var(--page-max);
 		min-height: 5.5rem;
 		margin: 0 auto;
 		padding: 0 var(--gutter);
+		border-top: 1px solid var(--rule);
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -39,11 +36,11 @@
 		align-items: center;
 		gap: 0.375rem;
 		min-height: 2.75rem;
-		color: var(--on-brand);
+		color: var(--text);
 		font-weight: 600;
 	}
 	a:hover {
-		opacity: 0.8;
+		color: var(--accent);
 	}
 	/* Phone: name left, back-to-top right; may wrap to two lines at 360px. */
 	@media (width < 48rem) {
