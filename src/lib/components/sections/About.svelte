@@ -2,10 +2,11 @@
 	import { PROFILE } from '$lib/data/profile';
 	import type { Dict, Lang } from '$lib/i18n';
 	import { hydrated } from '$lib/hydrated.svelte';
+	import Band from '../Band.svelte';
 	import Photo from '../Photo.svelte';
 	import Section from '../Section.svelte';
 
-	let { lang, title, common }: { lang: Lang; title: string; common: Dict['common'] } = $props();
+	let { lang, common }: { lang: Lang; common: Dict['common'] } = $props();
 
 	const [first, ...rest] = PROFILE.bio;
 	/** False in the prerendered HTML: without JS every paragraph shows and there is no button. */
@@ -13,11 +14,12 @@
 	let open = $state(false);
 </script>
 
-<Section id="about" {title}>
-	<div class="about">
-		<div class="photo"><Photo photo={PROFILE.photo} {lang} sizes="88px" /></div>
-		<div class="text">
-			<p>{first[lang]}</p>
+<Section id="about" bare>
+	<Band tone="brand">
+		<div class="about">
+			<!-- Phones only: on desktop the portrait is in the hero. -->
+			<div class="photo"><Photo photo={PROFILE.photo} {lang} sizes="88px" /></div>
+			<h2 id="about-title">{first[lang]}</h2>
 			<!-- Folded on phones only (CSS), and only once hydrated. -->
 			<div id="about-more" class="rest" class:folded={ready.current && !open}>
 				{#each rest as paragraph, i (i)}
@@ -27,69 +29,66 @@
 			{#if ready.current && rest.length > 0}
 				<button
 					type="button"
-					class="read-more"
+					class="btn read-more"
 					aria-expanded={open}
 					aria-controls="about-more"
 					onclick={() => (open = !open)}>{open ? common.showLess : common.readMore}</button
 				>
 			{/if}
 		</div>
-	</div>
+	</Band>
 </Section>
 
 <style>
 	.about {
 		display: grid;
-		grid-template-columns: 15rem minmax(0, 1fr);
-		gap: 3rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2rem 4.5rem;
 		align-items: start;
 	}
-	.photo {
-		width: 15rem;
-		overflow: hidden;
-		border-radius: var(--radius-lg);
-	}
-	.text {
-		max-width: 62ch;
-		font-size: 1.1875rem;
-		line-height: 1.65;
-	}
-	p {
-		margin: 0 0 1.125rem;
-	}
-	p:last-child {
-		margin-bottom: 0;
-	}
-	.rest p:last-child {
-		margin-bottom: 0;
-	}
+	.photo,
 	.read-more {
 		display: none;
+	}
+	h2 {
+		margin: 0;
+		font-size: clamp(2.125rem, 4vw, 3.25rem);
+	}
+	.rest {
+		font-size: 1.25rem;
+	}
+	p {
+		margin: 0;
+	}
+	p + p {
+		margin-top: 1.125rem;
+	}
+	p:last-child {
+		font-weight: 600;
+		color: var(--accent);
 	}
 	/* Phone: small photo beside the first paragraph; the rest behind "Read more". */
 	@media (width < 48rem) {
 		.about {
 			grid-template-columns: 5.5rem minmax(0, 1fr);
-			gap: 0.875rem 1rem;
+			gap: 1rem;
 		}
 		.photo {
-			width: 5.5rem;
+			display: block;
+			overflow: hidden;
+			border-radius: var(--radius-lg);
 		}
-		.text {
-			display: contents;
-			font-size: 1rem;
-			line-height: 1.55;
-		}
-		.text > p {
-			grid-column: 2;
-			margin: 0;
+		h2 {
+			align-self: center;
+			font-size: 1.375rem;
+			line-height: 1.2;
 		}
 		.rest {
 			grid-column: 1 / -1;
-			line-height: 1.6;
+			font-size: 1.0625rem;
 		}
-		.rest p {
-			margin: 0 0 0.875rem;
+		p + p {
+			margin-top: 0.875rem;
 		}
 		.rest.folded {
 			display: none;
@@ -98,21 +97,6 @@
 			grid-column: 1 / -1;
 			justify-self: start;
 			display: inline-flex;
-			align-items: center;
-			min-height: 3rem;
-			padding: 0 0.875rem;
-			background: var(--surface);
-			border: 1.5px solid var(--text);
-			border-radius: var(--radius);
-			color: var(--text);
-			font: inherit;
-			font-size: 0.9375rem;
-			font-weight: 600;
-			cursor: pointer;
-		}
-		.read-more:hover {
-			border-color: var(--accent);
-			color: var(--accent);
 		}
 	}
 </style>

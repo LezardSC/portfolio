@@ -53,7 +53,7 @@
 		sprite={assetHref(base, data.logoSprite)}
 	/>
 	<Projects lang={data.lang} title={t.sections.projects} t={t.projects} />
-	<About lang={data.lang} title={t.sections.about} common={t.common} />
+	<About lang={data.lang} common={t.common} />
 	<Experience lang={data.lang} title={t.sections.experience} t={t.experience} newTab={t.newTab} />
 	<Skills
 		lang={data.lang}

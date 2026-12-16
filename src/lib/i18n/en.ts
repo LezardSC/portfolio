@@ -45,12 +45,11 @@ export const en = {
 		contact: 'Contact'
 	} satisfies Record<SectionId, string>,
 	sections: {
-		about: 'About me',
 		projects: 'Projects',
 		skills: 'Skills',
 		experience: 'Experience & Education',
 		contact: 'Contact'
-	} satisfies Record<SectionId, string>,
+	} satisfies Record<Exclude<SectionId, 'about'>, string>,
 	projects: {
 		contextLabel: 'Context',
 		domainLabel: 'Domain',
