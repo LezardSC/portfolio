@@ -102,7 +102,7 @@ The data files win over the mock-ups' wording, with these decisions:
 
 - Both card sizes show `summary`. `description` is no longer displayed; it stays in the data, because bringing it back is a one-line change.
 - Job points and recommendations keep the full current text, including the title of the IEEE paper and the first sentence of Vincent Tamme's recommendation.
-- The 42 Lyon education entry gains its certificate link: "RNCP Niveau 7 - Expert en Architecture Informatique".
+- The 42 Lyon education entry gains its certificate link: "RNCP Niveau 7 - Expert en Architecture Informatique", https://www.credly.com/badges/fb1f7490-be1c-4fd0-b208-ec2de1b024f4. Jocelyn approved publishing it on 2026-12-17.
 - Certificate buttons name their certificate ("Voir le certificat RNCP 7", "Voir le certificat CS50"), so each entry needs a label in both languages.
 - Hackathon heading: "Cinq podiums en hackathon" / "Five hackathon podiums", with the count computed from the data. Not "five hackathons": Love Takedown was a sixth, without a podium.
 - The CND's full name is already in the data ("Commissariat au Numérique de Défense").
