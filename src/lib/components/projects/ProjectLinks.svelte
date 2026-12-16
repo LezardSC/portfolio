@@ -5,9 +5,14 @@
 	let {
 		project,
 		t,
+		/** Shorter words on phones (small tiles). */
 		compact = false
 	}: { project: Project; t: Dict['projects']; compact?: boolean } = $props();
 </script>
+
+{#snippet label(full: string, short: string)}
+	<span class="long">{full}</span><span class="short">{short}</span>
+{/snippet}
 
 <div class="links">
 	{#if project.links.repo}
@@ -16,10 +21,7 @@
 			href={project.links.repo}
 			target="_blank"
 			rel="noopener noreferrer"
-			aria-label="{t.repo}: {project.title}"
-			>{#if compact}{t.code}{:else}<span class="long">{t.sourceCode}</span><span class="short"
-					>{t.code}</span
-				>{/if} <span aria-hidden="true">↗</span></a
+			aria-label="{t.repo}: {project.title}">{@render label(t.sourceCode, t.code)}</a
 		>
 	{/if}
 	{#if project.links.demo}
@@ -29,11 +31,11 @@
 			target="_blank"
 			rel="noopener noreferrer"
 			aria-label="{t.demo}: {project.title}"
-			>{compact ? t.demoShort : t.demoLink} <span aria-hidden="true">↗</span></a
+			>{@render label(t.demoLink, compact ? t.demoShort : t.demoLink)}</a
 		>
 	{/if}
 	{#if !project.links.repo && !project.links.demo}
-		<span class="private">{compact ? t.private : t.privateCode}</span>
+		<span class="private">{@render label(t.privateCode, compact ? t.private : t.privateCode)}</span>
 	{/if}
 </div>
 
@@ -42,25 +44,23 @@
 		display: flex;
 		flex: none;
 		align-items: center;
-		gap: 1rem;
+		gap: 1.25rem;
 	}
 	a {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.375rem;
 		min-height: 2.75rem;
-		color: var(--text);
-		font-size: 0.9375rem;
+		color: var(--accent);
 		font-weight: 600;
 	}
 	a:hover {
-		color: var(--accent);
+		text-decoration-thickness: 2px;
 	}
 	.private {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
-		font-size: 0.875rem;
 		color: var(--muted);
 	}
 	.short {
@@ -72,6 +72,7 @@
 			flex-direction: column;
 			align-items: flex-end;
 			gap: 0;
+			font-size: 0.9375rem;
 		}
 		.long {
 			display: none;

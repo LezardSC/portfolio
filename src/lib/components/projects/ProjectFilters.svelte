@@ -138,7 +138,7 @@
 		flex-wrap: wrap;
 		align-items: flex-end;
 		gap: 1.25rem 1.75rem;
-		margin-bottom: 2.5rem;
+		margin-bottom: 2.75rem;
 	}
 	.group {
 		display: flex;
@@ -148,7 +148,7 @@
 	}
 	.label {
 		margin-bottom: 0.5rem;
-		font-size: 0.875rem;
+		font-size: 1rem;
 		font-weight: 600;
 		color: var(--muted);
 	}
@@ -158,21 +158,22 @@
 		max-width: 100%;
 		overflow: hidden;
 		background: var(--surface);
-		border: 2px solid var(--text);
+		border: 2px solid var(--accent);
 		border-radius: var(--radius);
 	}
 	.opt {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.4rem;
-		min-height: 2.625rem;
+		gap: 0.5rem;
+		min-height: 2.75rem;
 		padding: 0 0.9375rem;
 		border: 0;
 		border-right: 1px solid var(--rule);
 		background: transparent;
 		color: var(--text);
 		font: inherit;
-		font-size: 0.9375rem;
+		font-size: 1.0625rem;
+		font-weight: 600;
 		cursor: pointer;
 	}
 	.opt:last-child {
@@ -185,12 +186,12 @@
 		outline-offset: -4px;
 	}
 	.opt[aria-pressed='true'] {
-		background: var(--text);
-		color: var(--on-text);
+		background: var(--accent);
+		color: var(--on-accent);
 	}
-	/* The accent ring is too faint on the --text fill in dark mode (2.2:1). */
+	/* An accent ring would vanish on the accent fill. */
 	.opt[aria-pressed='true']:focus-visible {
-		outline-color: var(--on-text);
+		outline-color: var(--on-accent);
 	}
 	.opt:disabled {
 		opacity: 0.45;
@@ -198,7 +199,8 @@
 	}
 	.count {
 		display: inline-block;
-		font-size: 0.75rem;
+		font-size: 0.875rem;
+		font-weight: 400;
 		font-variant-numeric: tabular-nums;
 		color: var(--muted);
 	}
@@ -210,8 +212,7 @@
 		visibility: hidden;
 	}
 	.opt[aria-pressed='true'] .count {
-		color: var(--on-text);
-		opacity: 0.75;
+		color: var(--on-accent);
 	}
 	.pick {
 		display: flex;
@@ -263,7 +264,7 @@
 			width: 100%;
 			min-height: 3rem;
 			padding: 0 2.5rem 0 0.875rem;
-			border: 2px solid var(--text);
+			border: 2px solid var(--accent);
 			border-radius: var(--radius);
 			font-size: 1rem;
 			font-weight: 600;

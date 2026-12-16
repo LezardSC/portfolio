@@ -4,7 +4,7 @@
 	import { ICONS } from '$lib/data/icons';
 	import { projectResults } from '$lib/experience';
 	import type { Dict, Lang } from '$lib/i18n';
-	import { mainDomain, type Project } from '$lib/projects';
+	import { mainDomain, projectMeta, type Project } from '$lib/projects';
 	import Icon from '../Icon.svelte';
 	import ProjectLinks from './ProjectLinks.svelte';
 	import ProjectMedia from './ProjectMedia.svelte';
@@ -24,7 +24,8 @@
 		<span class="wm"><Icon path={domain.icon} size={160} /></span>
 	{/if}
 	<div class="body">
-		<p class="meta">
+		<!-- Phones only (CSS): desktop has one line under the title. -->
+		<p class="meta phone">
 			<span class="dom"><Icon path={domain.icon} size={18} />{domain.label[lang]}</span>
 			<span>{project.date.slice(0, 4)} · {CONTEXTS[project.context].label[lang]}</span>
 		</p>
@@ -33,11 +34,19 @@
 			<h3><span class="title">{project.title}</span></h3>
 			<ResultMedals {results} {t} />
 		</div>
+		<p class="line">
+			{projectMeta(project, {
+				domain: domain.label[lang],
+				context: CONTEXTS[project.context].label[lang]
+			})}
+		</p>
 		{#if project.company}
-			<p class="award"><Icon path={ICONS.briefcase} size={18} stroke={2} /> {project.company}</p>
+			<p class="award phone">
+				<Icon path={ICONS.briefcase} size={18} stroke={2} />
+				{project.company}
+			</p>
 		{/if}
 		<ResultChips {results} {t} />
-		<p class="desc">{project.description[lang]}</p>
 		<p class="summary">{project.summary[lang]}</p>
 		<div class="footer">
 			<TechTags tech={project.tech} />
@@ -50,37 +59,11 @@
 	.card {
 		display: flex;
 		flex-direction: column;
-		gap: 1.125rem;
-		height: 100%;
-	}
-	.card > :global(.media) {
-		border-radius: var(--radius);
+		gap: 1.25rem;
 	}
 	.wm,
-	.summary {
+	.phone {
 		display: none;
-	}
-	.body {
-		display: flex;
-		flex-direction: column;
-		flex: 1;
-		gap: 0.75rem;
-	}
-	.meta {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem 0.875rem;
-		margin: 0;
-		font-size: 0.9375rem;
-		font-weight: 500;
-		color: var(--muted);
-	}
-	.dom {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem;
-		color: var(--accent);
 	}
 	.head {
 		display: flex;
@@ -95,8 +78,6 @@
 		min-width: 0;
 		margin: 0;
 		font-size: 2rem;
-		line-height: 1.15;
-		font-weight: 600;
 	}
 	.title {
 		background-image: linear-gradient(var(--accent), var(--accent));
@@ -105,37 +86,41 @@
 		background-position: 0 100%;
 		transition: background-size 0.3s;
 	}
-	.award {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin: 0;
-		font-size: 1rem;
+	.line {
+		margin: 0.25rem 0 0;
 		font-weight: 600;
 		color: var(--accent);
 	}
-	.desc {
-		margin: 0;
-		font-size: 1.0625rem;
-		color: var(--body);
+	.body > :global(.results) {
+		margin-top: 0.625rem;
 	}
-	/* Same height in every card (room for two rows of tags), with the link on the first row, so
-	   the separator lines up across a row whatever the number of tags. */
+	.summary {
+		margin: 0.5rem 0 0;
+	}
 	.footer {
 		display: flex;
-		align-items: flex-start;
+		flex-wrap: wrap;
+		align-items: center;
 		justify-content: space-between;
-		gap: 0.75rem;
-		/* padding 10 + tag offset 8 + two 28px tag rows + 6px gap. */
-		min-height: 5rem;
-		margin-top: auto;
-		padding-top: 0.625rem;
-		border-top: 1px solid var(--rule);
+		gap: 0 1.25rem;
+		color: var(--muted);
 	}
-	.footer > :global(ul) {
-		flex: 1;
-		min-width: 0;
-		padding-top: 0.5rem;
+	/* Desktop: the techs as one line of text, not tags. */
+	@media (width >= 48rem) {
+		.footer > :global(ul) {
+			display: block;
+		}
+		.footer > :global(ul li) {
+			display: inline;
+			padding: 0;
+			background: none;
+			color: inherit;
+			font-size: inherit;
+			line-height: inherit;
+		}
+		.footer > :global(ul li:not(:last-child)::after) {
+			content: ', ';
+		}
 	}
 
 	/* Phone: the photo (or the domain colour) fills the card under a dark veil; text at the bottom.
@@ -148,11 +133,9 @@
 			overflow: hidden;
 			justify-content: flex-end;
 			gap: 0;
-			height: auto;
 			min-height: 18.75rem;
 			padding: 1.125rem 1.125rem 0.5rem;
-			border: 2px solid var(--text);
-			border-radius: var(--radius);
+			border-radius: var(--radius-lg);
 			background: var(--dc);
 			color: var(--on-photo-soft);
 		}
@@ -173,6 +156,7 @@
 			inset: -1rem;
 			z-index: -2;
 			aspect-ratio: auto;
+			border: 0;
 			border-radius: 0;
 			filter: blur(var(--blur, 4px));
 		}
@@ -193,15 +177,27 @@
 		.body {
 			--text: var(--on-photo);
 			--muted: var(--on-photo-muted);
-			flex: none;
+			--accent: var(--on-photo);
+			display: flex;
+			flex-direction: column;
 			gap: 0.5rem;
 		}
+		.line {
+			display: none;
+		}
 		.meta {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			margin: 0;
 			gap: 0.25rem 0.625rem;
 			font-size: 0.8125rem;
 			color: var(--on-photo-muted);
 		}
 		.dom {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.375rem;
 			font-weight: 600;
 			color: var(--on-photo-domain);
 		}
@@ -217,7 +213,11 @@
 			background: none;
 		}
 		.award {
+			display: inline-flex;
 			align-items: flex-start;
+			gap: 0.5rem;
+			margin: 0;
+			font-weight: 600;
 			font-size: 0.875rem;
 			line-height: 1.35;
 			color: var(--on-photo-award);
@@ -231,11 +231,7 @@
 		.head > :global(.medals) {
 			display: flex;
 		}
-		.desc {
-			display: none;
-		}
 		.summary {
-			display: block;
 			margin: 0;
 			font-size: 0.9375rem;
 			line-height: 1.5;
@@ -245,13 +241,13 @@
 			flex-wrap: wrap;
 			align-items: center;
 			gap: 0.375rem;
-			min-height: 0;
 			margin-top: 0.125rem;
 			padding-top: 0.375rem;
 			border-top: 1px solid var(--photo-rule);
 		}
 		.footer > :global(ul) {
-			padding-top: 0;
+			flex: 1;
+			min-width: 0;
 		}
 		.footer :global(li) {
 			background: var(--photo-tag);
@@ -274,7 +270,7 @@
 		}
 		.card:hover :global(.frame),
 		.card:focus-within :global(.frame) {
-			transform: scale(1.05);
+			transform: scale(1.02);
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
