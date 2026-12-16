@@ -33,7 +33,6 @@ export const fr: Dict = {
 		readMore: 'Lire la suite',
 		showLess: 'Réduire'
 	},
-	navCv: 'CV',
 	navLabel: 'Principale',
 	skipToContent: 'Aller au contenu',
 	newTab: '(s’ouvre dans un nouvel onglet)',
@@ -118,6 +117,7 @@ export const fr: Dict = {
 	},
 	langSwitch: {
 		label: 'English version',
+		name: 'English',
 		short: 'EN'
 	}
 };
