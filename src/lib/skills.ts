@@ -67,6 +67,19 @@ export function shownGroups(groups: readonly SkillGroup[]): ShownSkillGroup[] {
 	}));
 }
 
+/** The named skills, in that order, from whichever group lists them. */
+export function findSkills(
+	names: readonly string[],
+	groups: readonly ShownSkillGroup[]
+): ShownSkill[] {
+	const all = groups.flatMap((g) => g.skills);
+	return names.map((name) => {
+		const skill = all.find((s) => s.name === name);
+		if (!skill) throw new Error(`unknown skill: ${name}`);
+		return skill;
+	});
+}
+
 /**
  * Keyboard rule of the vertical skills tab list: the tab to select and focus after `key`, or
  * null when the key isn't handled. Arrows wrap around; Home/End go to the ends.

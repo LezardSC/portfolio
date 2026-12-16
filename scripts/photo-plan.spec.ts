@@ -41,4 +41,19 @@ describe('planPhoto', () => {
 		expect(planPhoto(900, 900).reachesRetina).toBe(true);
 		expect(planPhoto(900, 900).skipped).toEqual([]);
 	});
+	it('takes a name, a ratio and widths', () => {
+		const plan = planPhoto(560, 672, {
+			name: 'portrait',
+			ratio: { w: 5, h: 6 },
+			widths: [280, 560, 840]
+		});
+		expect(plan.crop).toEqual({ left: 0, top: 0, width: 560, height: 672 });
+		expect(plan.skipped).toEqual([840]);
+		expect(plan.outputs).toContainEqual({
+			file: 'portrait-280.webp',
+			width: 280,
+			height: 336,
+			format: 'webp'
+		});
+	});
 });

@@ -1,17 +1,11 @@
 <script lang="ts">
-	import { base } from '$app/paths';
 	import { PROFILE } from '$lib/data/profile';
 	import type { Dict, Lang } from '$lib/i18n';
 	import { hydrated } from '$lib/hydrated.svelte';
-	import { assetHref } from '$lib/paths';
+	import Photo from '../Photo.svelte';
 	import Section from '../Section.svelte';
 
-	let {
-		lang,
-		title,
-		t,
-		common
-	}: { lang: Lang; title: string; t: Dict['about']; common: Dict['common'] } = $props();
+	let { lang, title, common }: { lang: Lang; title: string; common: Dict['common'] } = $props();
 
 	const [first, ...rest] = PROFILE.bio;
 	/** False in the prerendered HTML: without JS every paragraph shows and there is no button. */
@@ -21,15 +15,7 @@
 
 <Section id="about" {title}>
 	<div class="about">
-		<img
-			class="photo"
-			src={assetHref(base, PROFILE.photo)}
-			alt={t.photoAlt}
-			width="240"
-			height="300"
-			loading="lazy"
-			decoding="async"
-		/>
+		<div class="photo"><Photo photo={PROFILE.photo} {lang} sizes="88px" /></div>
 		<div class="text">
 			<p>{first[lang]}</p>
 			<!-- Folded on phones only (CSS), and only once hydrated. -->
@@ -60,10 +46,8 @@
 	}
 	.photo {
 		width: 15rem;
-		height: auto;
-		aspect-ratio: 4 / 5;
-		object-fit: cover;
-		border-radius: var(--radius);
+		overflow: hidden;
+		border-radius: var(--radius-lg);
 	}
 	.text {
 		max-width: 62ch;

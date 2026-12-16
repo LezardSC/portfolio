@@ -1,24 +1,37 @@
 /**
- * Exports a source photo as 4:5 AVIF, WebP and JPEG at 240, 480 and 720px wide (<out>/photo-<w>.<ext>).
- * Usage: npm run photo -- <source image> [--out <dir>]   (default out: static/)
+ * Exports a source photo as AVIF, WebP and JPEG at several widths (<out>/<name>-<w>.<ext>), without
+ * its metadata. Usage:
+ *   npm run photo -- <source image> [--name photo] [--ratio 4:5] [--widths 240,480,720] [--out static]
  * It never upscales: sizes wider than the source crop are skipped, with a warning.
  */
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { parseArgs } from 'node:util';
 import sharp from 'sharp';
 import { planPhoto } from './photo-plan.ts';
 
-const args = process.argv.slice(2);
-const outIdx = args.indexOf('--out');
-const out = outIdx >= 0 ? args[outIdx + 1] : 'static';
-const source = args.find((a, i) => !a.startsWith('--') && i !== outIdx + 1);
-if (!source || !out) {
-	console.error('Usage: npm run photo -- <source image> [--out <dir>]');
+const { values, positionals } = parseArgs({
+	allowPositionals: true,
+	options: {
+		name: { type: 'string' },
+		ratio: { type: 'string', default: '4:5' },
+		widths: { type: 'string', default: '240,480,720' },
+		out: { type: 'string', default: 'static' }
+	}
+});
+const [source] = positionals;
+const { name, out } = values;
+const [w, h] = values.ratio.split(':').map(Number);
+const widths = values.widths.split(',').map(Number);
+if (!source || ![w, h, ...widths].every((n) => n > 0)) {
+	console.error(
+		'Usage: npm run photo -- <source image> [--name photo] [--ratio 4:5] [--widths 240,480,720] [--out static]'
+	);
 	process.exit(1);
 }
 
 const { width = 0, height = 0 } = await sharp(source).rotate().metadata();
-const plan = planPhoto(width, height);
+const plan = planPhoto(width, height, { name, ratio: { w, h }, widths });
 mkdirSync(out, { recursive: true });
 for (const o of plan.outputs) {
 	// Rotate first (EXIF), then crop in the rotated frame, then resize.
@@ -32,6 +45,6 @@ for (const o of plan.outputs) {
 }
 if (!plan.reachesRetina) {
 	console.warn(
-		`Source is ${width}×${height}: skipped ${plan.skipped.join(', ')}px. Use a source whose 4:5 crop is at least 720px wide.`
+		`Source is ${width}×${height}: skipped ${plan.skipped.join(', ')}px. Use a source whose ${w}:${h} crop is at least ${Math.max(...widths)}px wide.`
 	);
 }

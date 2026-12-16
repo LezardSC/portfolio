@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -7,6 +7,8 @@ import { glanceRows } from '$lib/glance';
 import { dicts } from '$lib/i18n';
 import { HACKATHONS, JOBS } from './experience';
 import { PROFILE } from './profile';
+import { SKILL_GROUPS } from './skills';
+import { findSkills, shownGroups } from '$lib/skills';
 
 /** static/ at the repo root, found from this file so the test works from any cwd. */
 const staticFile = (src: string) =>
@@ -50,9 +52,35 @@ describe('profile data', () => {
 		expect(PROFILE.malt).toMatch(/^https:\/\/www\.malt\.fr\/profile\/[^/]+$/);
 	});
 
-	it('points the CV of every language and the photo at relative files in static/', () => {
-		const paths = [...LANGS.map((l) => PROFILE.cv[l]), PROFILE.photo];
+	it('points the CV of every language at relative files in static/', () => {
+		const paths = LANGS.map((l) => PROFILE.cv[l]);
 		const bad = paths.filter((p) => p.startsWith('/') || !existsSync(staticFile(p)));
 		expect(bad).toEqual([]);
+	});
+
+	it.each([PROFILE.photo, PROFILE.hackathonPhoto])(
+		'has every size of the $name photo, without metadata',
+		(photo) => {
+			for (const width of photo.widths)
+				for (const ext of ['avif', 'webp', 'jpg']) {
+					const file = staticFile(`${photo.name}-${width}.${ext}`);
+					expect(existsSync(file), file).toBe(true);
+					expect(readFileSync(file).includes('Exif'), `${file} has metadata`).toBe(false);
+				}
+		}
+	);
+
+	it('describes both photos in both languages', () => {
+		const { photo, hackathonPhoto } = PROFILE;
+		for (const text of [photo.alt, hackathonPhoto.alt, hackathonPhoto.caption])
+			for (const lang of LANGS) expect(text[lang].trim()).not.toBe('');
+	});
+
+	it('names only listed skills in the main stack', () => {
+		expect(findSkills(PROFILE.stack, shownGroups(SKILL_GROUPS))).toHaveLength(PROFILE.stack.length);
+		// The phone tile spells out the same list.
+		const tile = PROFILE.glance.find((e) => e.wide);
+		for (const lang of LANGS)
+			expect(tile && 'value' in tile && tile.value[lang]).toBe(PROFILE.stack.join(', '));
 	});
 });
