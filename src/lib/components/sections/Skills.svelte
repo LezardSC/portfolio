@@ -139,8 +139,8 @@
 								<svg
 									class="logo"
 									viewBox="0 0 24 24"
-									width="30"
-									height="30"
+									width="34"
+									height="34"
 									fill="currentColor"
 									aria-hidden="true"
 								>
@@ -159,7 +159,7 @@
 <style>
 	.skills.enhanced {
 		display: grid;
-		grid-template-columns: 18.75rem minmax(0, 1fr);
+		grid-template-columns: 19.5rem minmax(0, 1fr);
 		gap: 1.75rem;
 		align-items: stretch;
 	}
@@ -170,15 +170,15 @@
 	.tablist {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
+		gap: 0.375rem;
 	}
 	.tab {
 		display: flex;
 		align-items: center;
 		gap: 0.875rem;
 		width: 100%;
-		min-height: 4rem;
-		padding: 0.625rem 1rem 0.625rem 0.625rem;
+		min-height: 3.75rem;
+		padding: 0.375rem 1rem 0.375rem 0.5rem;
 		border: 2px solid transparent;
 		border-radius: var(--radius);
 		background: transparent;
@@ -193,13 +193,11 @@
 			border-color 0.2s;
 	}
 	.tab:hover {
-		background: var(--surface);
-		border-color: var(--border);
+		border-color: var(--rule);
 	}
 	.tab[aria-selected='true'] {
-		background: var(--surface);
-		border-color: var(--text);
-		box-shadow: 5px 5px 0 var(--accent);
+		background: var(--band);
+		border-color: var(--accent);
 	}
 	.ic {
 		display: inline-grid;
@@ -211,29 +209,32 @@
 		background: var(--tint);
 		color: var(--accent);
 	}
+	[aria-selected='true'] .ic,
+	[aria-expanded='true'] .ic {
+		background: var(--accent);
+		color: var(--on-accent);
+	}
 	.count {
 		margin-left: auto;
-		font-size: 0.875rem;
-		font-weight: 600;
+		font-size: 1rem;
+		font-weight: 400;
 		color: var(--muted);
 	}
 	.acc {
 		display: none;
 	}
 	.panel {
-		padding: 2rem 2.125rem;
-		background: var(--surface);
-		border: 2px solid var(--border);
-		border-radius: var(--radius);
+		padding: 2rem 2.25rem 2.25rem;
+		background: var(--band);
+		border-radius: var(--radius-lg);
 	}
-	/* The open panel is at least as tall as the tab list beside it (stretched row), and 30rem. */
+	/* The open panel is at least as tall as the tab list beside it (stretched row). */
 	.enhanced .panels {
 		display: flex;
 		flex-direction: column;
 	}
 	.enhanced .panel {
 		flex: 1;
-		min-height: 30rem;
 	}
 	/* A closed panel is hidden="until-found": its content is skipped but its box stays, so it has no
 	   size of its own (and no gap), or the six panels would stack as empty frames. */
@@ -242,25 +243,20 @@
 	}
 	.panel[hidden] {
 		flex: none;
-		min-height: 0;
 		padding: 0;
-		border: 0;
 	}
 	h3 {
 		margin: 0;
-		font-size: 2rem;
-		line-height: 1.15;
-		font-weight: 600;
+		font-size: 2.125rem;
 	}
 	.desc {
-		margin: 0.5rem 0 1.5rem;
-		font-size: 1.125rem;
-		color: var(--body);
+		margin: 0.5rem 0 1.625rem;
+		font-size: 1.25rem;
 	}
 	.tiles {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
-		gap: 0.625rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.75rem), 1fr));
+		gap: 0.75rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -268,12 +264,14 @@
 	.tiles li {
 		display: flex;
 		align-items: center;
-		gap: 0.875rem;
-		padding: 1rem 1.125rem;
+		gap: 1rem;
+		min-height: 4.75rem;
+		padding: 0.75rem 1.125rem;
 		border-radius: var(--radius);
-		background: var(--bg);
-		font-size: 1.125rem;
+		background: var(--surface);
+		font-size: 1.25rem;
 		font-weight: 600;
+		line-height: 1.2;
 	}
 	.tiles svg {
 		flex-shrink: 0;
@@ -308,7 +306,7 @@
 			min-height: 4rem;
 			margin-top: 0.625rem;
 			padding: 0.625rem 0.875rem 0.625rem 0.625rem;
-			border: 2px solid var(--border);
+			border: 2px solid var(--rule);
 			border-radius: var(--radius);
 			background: transparent;
 			color: var(--text);
@@ -322,9 +320,8 @@
 			margin-top: 0;
 		}
 		.acc[aria-expanded='true'] {
-			background: var(--surface);
-			border-color: var(--text);
-			box-shadow: 5px 5px 0 var(--accent);
+			background: var(--band);
+			border-color: var(--accent);
 		}
 		.acc .ic {
 			width: 2.5rem;
@@ -357,6 +354,7 @@
 		}
 		.tiles li {
 			gap: 0.625rem;
+			min-height: 0;
 			padding: 0.75rem;
 			background: var(--surface);
 			border: 1px solid var(--border);

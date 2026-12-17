@@ -17,10 +17,10 @@
 
 <style>
 	.inner {
-		max-width: var(--page-max);
+		width: calc(100% - 2 * var(--gutter));
+		max-width: calc(var(--page-max) - 2 * var(--gutter));
 		min-height: 5.5rem;
 		margin: 0 auto;
-		padding: 0 var(--gutter);
 		border-top: 1px solid var(--rule);
 		display: flex;
 		justify-content: space-between;
@@ -47,7 +47,7 @@
 		.inner {
 			flex-wrap: wrap;
 			min-height: 4.75rem;
-			padding: 0.5rem var(--gutter);
+			padding: 0.5rem 0;
 			gap: 0 0.75rem;
 		}
 	}
