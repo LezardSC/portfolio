@@ -54,6 +54,11 @@ export function projectMeta(project: Project, labels: { domain: string; context:
 	return [labels.domain, year, project.company ?? labels.context.toLowerCase()].join(', ');
 }
 
+/** A title cut after each underscore: the places where a long one may wrap ("ft_linear_regression"). */
+export function titleParts(title: string): string[] {
+	return title.split(/(?<=_)/);
+}
+
 export type Filters = { context: Context | 'all'; domain: Domain | 'all' };
 export const NO_FILTERS: Filters = { context: 'all', domain: 'all' };
 

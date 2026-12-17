@@ -87,7 +87,8 @@ export const en = {
 		/** Between the two ends of a period. */
 		to: 'to',
 		quoted: '“{text}”',
-		present: 'Present',
+		/** Before the start of a job that has no end. */
+		since: 'Since',
 		internship: 'Internship',
 		translated: '(translated from French)',
 		recommendation: 'Recommendation - {name}',

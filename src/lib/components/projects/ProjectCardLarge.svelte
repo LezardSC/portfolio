@@ -109,6 +109,8 @@
 	@media (width >= 48rem) {
 		.footer > :global(ul) {
 			display: block;
+			/* Room above it when the links wrap below (no effect on one line: the links are taller). */
+			padding: 0.375rem 0;
 		}
 		.footer > :global(ul li) {
 			display: inline;
@@ -260,6 +262,18 @@
 		.footer :global(.private) {
 			font-size: 0.8125rem;
 			color: var(--on-photo-muted);
+		}
+	}
+
+	/* Paper is as narrow as a phone, but cannot have light text over a photo. */
+	@media print {
+		.card {
+			min-height: 0;
+			break-inside: avoid;
+		}
+		.card::before,
+		.card.has-media > :global(.media) {
+			display: none;
 		}
 	}
 

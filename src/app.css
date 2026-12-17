@@ -335,3 +335,52 @@ main:focus {
 		transform: none;
 	}
 }
+
+/* Paper is white and browsers leave backgrounds out, so every theme and band prints dark text.
+   Three :root to win over the theme blocks above. */
+@media print {
+	:root:root:root {
+		color-scheme: light;
+		--bg: #ffffff;
+		--surface: #ffffff;
+		--band: #ffffff;
+		--text: #2a0a15;
+		--body: #2a0a15;
+		--muted: #6f4552;
+		--border: #dba3b1;
+		--rule: #dba3b1;
+		--tag: #ffffff;
+		--accent: #8f1743;
+		--on-accent: #ffffff;
+		--tint: #ffffff;
+		--brand: #ffffff;
+		--on-brand: #2a0a15;
+		--on-brand-soft: #8f1743;
+		--brand-rule: #dba3b1;
+		--brand-tile: #ffffff;
+		--brand-card: #ffffff;
+		--malt-tile: #ffffff;
+		--tile-base: #ffffff;
+		--tile-pct: 0%;
+		--tile-fg: 100%;
+		--photo-tag: #ffffff;
+		--photo-rule: #dba3b1;
+		--on-photo: #2a0a15;
+		--on-photo-soft: #2a0a15;
+		--on-photo-body: #2a0a15;
+		--on-photo-muted: #6f4552;
+		--on-photo-domain: #8f1743;
+		--on-photo-award: #8f1743;
+	}
+	.logo {
+		color: var(--logo-light);
+	}
+	.btn-primary {
+		background: transparent;
+		color: var(--btn-text, var(--accent));
+	}
+	/* Fixed, it would cover the text of every page (the nav too: Nav.svelte). */
+	.skip-link {
+		display: none;
+	}
+}

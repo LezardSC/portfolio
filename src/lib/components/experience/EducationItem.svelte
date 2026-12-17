@@ -15,7 +15,7 @@
 
 <article class="edu">
 	<p class="when">
-		<Period points={periodPoints(item.start, item.end, lang, t.present)} to={t.to} />
+		<Period points={periodPoints(item.start, item.end, lang, t.since)} to={t.to} />
 	</p>
 	<h4>{item.school}</h4>
 	<p class="title">{item.title[lang]}</p>

@@ -5,6 +5,6 @@
 	let { points, to }: { points: PeriodPoint[]; to: string } = $props();
 </script>
 
-{#each points as point, i (i)}{#if i > 0}{` ${to} `}{/if}{#if point.datetime}<time
-			datetime={point.datetime}>{point.text}</time
-		>{:else}{point.text}{/if}{/each}
+{#each points as point, i (i)}{#if i > 0}{` ${to} `}{/if}{#if point.lead}{`${point.lead} `}{/if}<time
+		datetime={point.datetime}>{point.text}</time
+	>{/each}

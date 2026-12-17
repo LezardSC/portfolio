@@ -270,7 +270,7 @@ In `src/lib/data/experience.ts`. Entries are sorted by the page (newest first).
 		roleShort: { en: 'Backend dev', fr: 'Dév backend' }, // optional, for the hero's "Latest role"
 		companyShort: 'Company', // optional, for the hero's "Latest role"
 		start: '2026-02', // 'YYYY-MM'
-		end: '2026-08', // omit while it's ongoing: shows "Present"
+		end: '2026-08', // omit while it's ongoing: shows "Since February 2026"
 		internship: false,
 		points: [{ en: 'What you did, one line each.', fr: 'Ce que tu as fait.' }],
 		tech: ['Rust', 'PostgreSQL'],
