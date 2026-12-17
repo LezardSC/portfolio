@@ -62,10 +62,10 @@
 	}
 </script>
 
-<Section id="contact" {title}>
+<Section id="contact" {title} tone="brand">
 	<p class="intro">{t.intro}</p>
 	<div class="blocks">
-		<div class="block mail">
+		<div class="block tone-card mail">
 			<p class="label">{t.byEmail}</p>
 			<!-- <wbr> lets a narrow screen break the address after the @, not mid-word. -->
 			<a class="address" href="mailto:{PROFILE.email}" bind:this={address}
@@ -77,7 +77,7 @@
 			</button>
 			{#if failed}<p class="hint">{t.copyHint}</p>{/if}
 		</div>
-		<div class="block malt">
+		<div class="block tone-card malt">
 			<div class="malt-head">
 				<span class="malt-ic"><ContactIcon id="malt" size={30} /></span>
 				<span class="label">{t.maltLabel}</span>
@@ -94,7 +94,7 @@
 				aria-labelledby="malt-title malt-cta malt-new-tab"
 			>
 				<span id="malt-cta" class="sr-only-phone">{t.maltCta}</span>
-				<span aria-hidden="true">↗</span>
+				<Icon path={ICONS.arrowOut} size={18} stroke={2.2} />
 				<span id="malt-new-tab" class="sr-only">{newTab}</span>
 			</a>
 		</div>
@@ -102,9 +102,11 @@
 	<ul class="tiles" role="list">
 		{#each links as link (link.id)}
 			<li>
-				<a class="tile" href={link.href} target="_blank" rel="noopener noreferrer">
-					<span class="tile-label"><ContactIcon id={link.id} size={22} />{link.label}</span>
-					<span class="arrow" aria-hidden="true">{link.id === 'cv' ? '↓' : '↗'}</span>
+				<a class="tile tone-card" href={link.href} target="_blank" rel="noopener noreferrer">
+					<span class="tile-label"><ContactIcon id={link.id} size={24} />{link.label}</span>
+					<span class="arrow">
+						<Icon path={link.id === 'cv' ? ICONS.download : ICONS.arrowOut} size={20} stroke={2} />
+					</span>
 					<span class="sr-only">{newTab}</span>
 				</a>
 			</li>
@@ -115,44 +117,39 @@
 
 <style>
 	.intro {
-		margin: 0 0 1.75rem;
-		max-width: 40ch;
-		font-size: 1.5rem;
-		font-weight: 600;
-		line-height: 1.4;
+		margin: -1.125rem 0 2rem;
+		max-width: 40em;
+		font-size: 1.375rem;
 	}
 	.blocks {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 23.75rem), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 22.5rem), 1fr));
 		gap: 1.25rem;
 	}
 	.block {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		padding: 1.75rem 2rem;
-		background: var(--surface);
-		border: 2px solid var(--text);
-		border-radius: var(--radius);
+		padding: 1.75rem 2rem 2rem;
 	}
 	.mail {
 		justify-content: space-between;
-		gap: 1.125rem;
+		gap: 1.25rem;
 	}
 	.malt {
 		gap: 0.875rem;
 	}
 	.label {
 		margin: 0;
-		font-size: 0.875rem;
-		font-weight: 600;
 		color: var(--muted);
 	}
 	.address {
 		max-width: 100%;
-		font-size: 1.875rem;
+		font-family: var(--font-title);
+		font-size: clamp(1.375rem, 2.6vw, 2.1875rem);
 		font-weight: 600;
-		line-height: 1.15;
+		line-height: 1.08;
+		letter-spacing: -0.01em;
 		color: var(--text);
 		text-decoration: none;
 		overflow-wrap: anywhere;
@@ -162,7 +159,7 @@
 	}
 	.hint {
 		margin: 0;
-		font-size: 0.875rem;
+		font-size: 1rem;
 		color: var(--muted);
 	}
 	.malt-head {
@@ -175,19 +172,19 @@
 		place-items: center;
 		width: 3rem;
 		height: 3rem;
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius);
 		background: var(--malt-tile);
 	}
 	.malt-title {
 		margin: 0;
-		font-size: 1.625rem;
+		font-family: var(--font-title);
+		font-size: 1.75rem;
 		font-weight: 600;
-		line-height: 1.2;
+		line-height: 1.08;
+		letter-spacing: -0.01em;
 	}
 	.malt-text {
 		margin: 0;
-		font-size: 1.0625rem;
-		color: var(--body);
 	}
 	.malt-short {
 		display: none;
@@ -195,7 +192,7 @@
 	.tiles {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
-		gap: 1rem;
+		gap: 1.25rem;
 		margin: 1.25rem 0 0;
 		padding: 0;
 		list-style: none;
@@ -205,53 +202,27 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.75rem;
-		min-height: 4rem;
-		padding: 0 1.25rem;
-		background: var(--surface);
-		border: 2px solid var(--text);
-		border-radius: var(--radius);
-		color: var(--text);
-		font-size: 1.125rem;
+		min-height: 4.125rem;
+		padding: 0 1.5rem;
+		font-size: 1.25rem;
 		font-weight: 600;
 		text-decoration: none;
+	}
+	.arrow {
+		display: flex;
 	}
 	.tile-label {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.75rem;
 	}
-	@media (hover: hover) and (pointer: fine) {
-		.tile {
-			transition:
-				background-color 0.2s,
-				color 0.2s,
-				transform 0.2s,
-				box-shadow 0.2s;
-		}
-		.tile:hover,
-		.tile:focus-visible {
-			background: var(--text);
-			color: var(--on-text);
-			transform: translateY(-4px);
-			box-shadow: 6px 6px 0 var(--accent);
-		}
-		/* Logos take the tile's text colour on the filled tile (a dark logo would vanish). !important
-		   because the per-theme .logo rule of src/app.css is more specific. */
-		.tile:hover :global(svg),
-		.tile:focus-visible :global(svg) {
-			color: var(--on-text) !important;
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.tile:hover,
-		.tile:focus-visible {
-			transform: none;
-		}
+	.tile:hover .tile-label {
+		text-decoration: underline;
 	}
 	/* Phone: compact e-mail card, the Malt card as one tappable row, three equal buttons. */
 	@media (width < 48rem) {
 		.intro {
-			margin: 0 0 1.125rem;
+			margin: -0.5rem 0 1.25rem;
 			font-size: 1.125rem;
 		}
 		.blocks {
