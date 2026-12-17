@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { DOMAIN_IDS, DOMAINS } from './data/categories';
 import { contrastRatio } from './color';
-import { LOGO_GROUNDS, THEME_BAR, THEME_BG } from './theme';
+import { CARD_BG, LOGO_GROUNDS, THEME_BAR, THEME_BG } from './theme';
 
 const read = (path: string) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8');
 const css = read('../app.css');
@@ -41,6 +41,10 @@ describe('theme tokens (src/app.css)', () => {
 	it('has THEME_BAR (the browser bar colour) equal to --brand', () => {
 		expect(dark['--brand']).toBe(THEME_BAR.dark);
 		expect(light['--brand']).toBe(THEME_BAR.light);
+	});
+	it('has CARD_BG (the ground of the skill logos) equal to --surface', () => {
+		expect(dark['--surface']).toBe(CARD_BG.dark);
+		expect(light['--surface']).toBe(CARD_BG.light);
 	});
 	it('lists every ground a logo sits on', () => {
 		for (const [t, grounds] of [

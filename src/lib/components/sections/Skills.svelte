@@ -9,7 +9,7 @@
 	import { localize } from '$lib/i18n/lang';
 	import { nextTab, panelHidden, type ShownSkillGroup } from '$lib/skills';
 	import { slide } from '$lib/slide-dom';
-	import { LOGO_GROUNDS } from '$lib/theme';
+	import { CARD_BG } from '$lib/theme';
 	import Section from '../Section.svelte';
 	import Icon from '../Icon.svelte';
 
@@ -133,8 +133,8 @@
 					<ul role="list" class="tiles">
 						{#each group.skills as skill (localize(skill.name, 'en'))}
 							<li
-								style:--logo-dark={logoColor(skill.logo.hex, LOGO_GROUNDS.dark)}
-								style:--logo-light={logoColor(skill.logo.hex, LOGO_GROUNDS.light)}
+								style:--logo-dark={logoColor(skill.logo.hex, [CARD_BG.dark])}
+								style:--logo-light={logoColor(skill.logo.hex, [CARD_BG.light])}
 							>
 								<svg
 									class="logo"

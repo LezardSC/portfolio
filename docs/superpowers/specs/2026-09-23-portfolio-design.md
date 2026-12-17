@@ -1,5 +1,7 @@
 # Portfolio - Design Spec
 
+> **Look and desktop layout:** replaced on 2026-12-17 by `2026-12-17-visual-redesign-design.md` (burgundy, #51).
+
 ## Context
 Jocelyn (GitHub: LezardSC) wants a portfolio to show recruiters their work, built in **Svelte 5**. Inspiration (idea, not copy): angeluriot.com/portfolio - especially that a recruiter can **filter/sort projects** to quickly find what interests them. Positioning is **general software engineer** (C/ASM, Python/AI, web, blockchain, games). The project directory `/home/lezard/portfolio` is empty (not a git repo). Build happens **incrementally, one milestone at a time**.
 

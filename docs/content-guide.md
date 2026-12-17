@@ -36,17 +36,17 @@ All in `src/lib/data/projects.ts`, inside `ALL_PROJECTS`. The order of entries d
 		id: 'my-project', // unique, lowercase-with-dashes; never change it once published
 		title: 'My Project',
 		description: {
-			en: 'Long text for the big cards (desktop). Two or three sentences.',
-			fr: 'Texte long pour les grandes cartes. Deux ou trois phrases.'
+			en: 'The long version, kept here but not shown on the site. Two or three sentences.',
+			fr: 'La version longue, gardée ici mais pas affichée. Deux ou trois phrases.'
 		}, // ≤ 350 characters in each language (a test checks it)
 		summary: {
-			en: 'One sentence for the small cards, and the big cards on phones, ending with a full stop.', // ≤ 100 characters
-			fr: 'Une phrase pour les tuiles du téléphone.'
+			en: 'One sentence, shown on every card, ending with a full stop.', // ≤ 100 characters
+			fr: 'Une phrase, affichée sur toutes les cartes.'
 		},
 		date: '2026-05', // 'YYYY-MM' (sorts "Newest"; the card shows the year)
 		context: 'personal', // a key of CONTEXTS in categories.ts
 		domains: ['ai', 'web'], // keys of DOMAINS; the FIRST one is the main one (card icon, colour, label)
-		tech: ['Python', 'Ollama'], // tags at the bottom of the card, at least one
+		tech: ['Python', 'Ollama'], // shown on the big cards, at least one
 		links: { repo: gh('my-project'), demo: 'https://demo.example.com' }, // both optional
 		company: 'Some Company', // optional, professional projects only
 		media: { kind: 'image', src: 'projects/my-project/cover.webp' }, // optional, see Media
@@ -55,7 +55,7 @@ All in `src/lib/data/projects.ts`, inside `ALL_PROJECTS`. The order of entries d
 ```
 
 - `gh('repo-name')` is a shortcut for `https://github.com/LezardSC/repo-name`.
-- **Links:** `repo` adds a "Source code ↗" link, `demo` a "Live demo ↗" link. The card's image (and the small cards' title) points to the repo, or to the demo when there's no repo. With neither, the card shows "Private code".
+- **Links:** `repo` adds a "Source code" link, `demo` a "Live demo" link. The card's image (and the small cards' title) points to the repo, or to the demo when there's no repo. With neither, the card shows "Private code".
 - Filters only list domains and contexts that at least one visible project uses.
 
 ### Add a project
@@ -94,7 +94,7 @@ Add `demo: 'https://…'` to `links`: `links: { repo: gh('my-project'), demo: 'h
 
 ### Mark a hackathon result
 
-Add the result under Experience → Hackathons (see [Add a hackathon result](#add-a-hackathon-result)) with `projectId` set to the project's `id`. Big cards on desktop then show one chip per placement under the title ("Hackathon: 1st place ×2", "Hackathon: 2nd place"); every other card (small cards, and all cards on phones) shows one icon per result next to the title: gold trophy, silver or bronze medal. Hovering a chip or icon lists its events.
+Add the result under Experience → Hackathons (see [Add a hackathon result](#add-a-hackathon-result)) with `projectId` set to the project's `id`. On desktop, its card then shows one chip per placement under the title ("Hackathon: 1st place ×2", "Hackathon: 2nd place"); on phones it shows one icon per result next to the title: gold trophy, silver or bronze medal. Hovering a chip or icon lists its events.
 
 ---
 
@@ -117,7 +117,7 @@ media: { kind: 'video', src: '…/demo.mp4', poster: '…/poster.webp', phone: '
 
 ### How they are shown
 
-- **Desktop:** big cards show the media in a 16:9 frame at the top. A video plays muted and looped while it's on screen; visitors who ask for reduced motion see the poster.
+- **Desktop:** every card shows the media in a 16:9 frame at the top (the project's name on burgundy when it has none). Small cards only show a video's poster. On the big cards a video plays muted and looped while it's on screen; visitors who ask for reduced motion see the poster.
 - **Phones:** never play videos. The card's background is the `phone` image if there is one, otherwise the image or poster, blurred and darkened under the text. The text sits in the bottom part of the card, so choose a phone image whose interesting part is in the top half. Desktop never downloads the phone image.
 - Small cards (beyond the first 6) show no media.
 - Formats: images `.jpg`, `.jpeg`, `.png` or `.webp` (`.webp` is smallest); videos `.mp4`.
@@ -295,7 +295,8 @@ The hero's "Latest role" shows the newest job as "roleShort - companyShort" (or 
 		start: '2023', // optional, 'YYYY'
 		end: '2024',
 		points: [], // optional lines under the title
-		link: 'https://…' // optional: certificate URL, adds a "View certificate" link
+		// optional: the certificate's address and the text of its button
+		link: { url: 'https://…', label: { en: 'View the CS50 certificate', fr: 'Voir le certificat CS50' } }
 	},
 ```
 
@@ -306,11 +307,11 @@ The hero's "Latest role" shows the newest job as "roleShort - companyShort" (or 
 ```
 
 - `medal`: 1 (winner), 2 or 3.
-- `fullName`: optional, shown as a tooltip when `event` is an acronym.
+- `fullName`: optional, when `event` is an acronym: the hackathon list shows the full name, the project cards' tooltips the acronym.
 - `project`: a name, or `{ en, fr }` when it's a description.
 - `projectId`: optional, the `id` of a shown project in `projects.ts`: its card then shows the result (a test checks the id exists).
 
-The "Hackathons - N podiums" heading and the hero's "2 wins, 5 podiums" count themselves.
+The "Five hackathon podiums" heading and the hero's "2 wins, 5 podiums" count themselves.
 
 ---
 
@@ -320,8 +321,9 @@ In `src/lib/data/profile.ts`.
 
 - `role`: the line under your name.
 - `pitch`: the first sentence of the hero (phones show only this one); `pitchMore`: the rest (desktop only).
-- `bio`: the About paragraphs, in order. Phones show the first one, then a "Read more" button for the others (no button when there's only one).
-- `glance`: the "At a glance" rows, in order. A hand-written row:
+- `bio`: the About paragraphs, in order. The first one is the section's title: keep it short. Phones show the first one, then a "Read more" button for the others (no button when there's only one).
+- `stack`: the logos under the hero (desktop), by skill name as written in `skills.ts`. Phones show the `wide` row of `glance` instead: a test checks both say the same.
+- `glance`: the facts under the hero, in order (tiles on phones). A hand-written row:
 
   ```ts
   	{
@@ -334,10 +336,17 @@ In `src/lib/data/profile.ts`.
 
   or a row computed from the data: `{ label: { en: 'Latest role', fr: 'Dernier poste' }, auto: 'latestRole' }` or `{ label: { en: 'Hackathons', fr: 'Hackathons' }, auto: 'hackathons' }`.
 
-- `available: true` shows the green "Available for work" pill in the hero.
+- `available: true` shows the availability line in the hero.
 - `email`, `linkedin`, `github`, `malt`: contact links.
 - **CV:** replace `static/cv-en.pdf` and `static/cv-fr.pdf`, keeping the names.
-- **Photo:** replace `static/photo.jpg`, keeping the name. It's shown cropped to portrait 4:5 (240×300 on screen), so face near the centre. For sharp screens use a source whose centred 4:5 crop is at least 720px wide (for example 1200×1500 or a 1500×1500 square), and export it with `npm run photo -- <source image>`: it writes `static/photo-240|480|720.avif|webp|jpg` (4:5, never upscaled, with a warning when the source is too small). `--out <dir>` writes elsewhere. The page does not use these files yet (`<picture>` markup comes with the new photo).
+- **Photos:** two of them, `photo` (portrait: hero on desktop, About on phones) and `hackathonPhoto` (beside the hackathon results, with a `caption`). Each has a `name`, the exported `widths`, a `ratio` and an `alt` text. To replace one, export the new source, then update `alt` (and `widths` if they changed):
+
+  ```bash
+  npm run photo -- <source image> --name portrait --ratio 5:6 --widths 280,440,560
+  npm run photo -- <source image> --name hackathon --ratio 25:27 --widths 520,1040
+  ```
+
+  It writes `static/<name>-<width>.avif|webp|jpg`, cropped to the centre, without the source's metadata (location included), and never upscales: a warning lists the sizes it skipped. A test checks every file exists and holds no metadata. The current portrait comes from a 560px wide source: a bigger one can add an 880px width for sharp screens.
 
 ---
 

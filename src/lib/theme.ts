@@ -7,6 +7,9 @@ export const THEME_BG = { dark: '#1d0a11', light: '#ffffff' } as const;
 /** Browser bar colour per theme: the nav's. Equal to `--brand` in src/app.css (theme-tokens.spec.ts). */
 export const THEME_BAR = { dark: '#4a0d24', light: '#6d1233' } as const;
 
+/** Card ground per theme. Equal to `--surface` in src/app.css (theme-tokens.spec.ts). */
+export const CARD_BG = { dark: '#3a1623', light: '#ffffff' } as const;
+
 /** Every colour a brand logo may sit on: the page, the tinted bands and the cards. */
 export const LOGO_GROUNDS = {
 	dark: ['#1d0a11', '#2b101a', '#3a1623'],
