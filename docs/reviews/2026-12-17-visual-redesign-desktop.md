@@ -26,6 +26,7 @@ Spec: `docs/superpowers/specs/2026-12-17-visual-redesign-design.md`. Mock-ups: `
 | Wording | Role, facts, project titles and job points as in the data files | The data files win; edit them to change the texts |
 | Hackathon results on cards | One tag per placement, with its trophy or medal | The icons were liked; the mock-up had text only |
 | Unfold button | Above the unfolded projects, with an "Other projects" title | They open under the button instead of pushing it away |
+| Harvard card | New line "Harvard's introductory computer science course" | It was in the mock-up; now in the data |
 | Skills | Keeps the line "My core: backend, systems and tooling" | It was already on the site |
 | Pale logos (C on pink, JavaScript on white) | Drawn in the text colour | They are too faint on a light ground |
 | Nav | 72px high and fixed (84px, not fixed, in the mock-up) | It takes less of the screen while scrolling |
@@ -33,6 +34,7 @@ Spec: `docs/superpowers/specs/2026-12-17-visual-redesign-design.md`. Mock-ups: `
 
 ## Also worth knowing
 
+- Dates are written in full, as in the mock-up: "July 2025 to January 2026".
 - `description` stays in `projects.ts` but no longer shows.
 - "Other projects" show a video's poster and never play it.
 - Colours live in `src/app.css`; `theme-tokens.spec.ts` checks the contrast of every text pair.

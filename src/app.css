@@ -278,6 +278,10 @@ main:focus {
 	background: var(--brand-card);
 	color: var(--text);
 }
+/* A card that is itself a link: its ring is drawn on the band, not on the card. */
+.tone-card:focus-visible {
+	outline-color: var(--on-brand-soft);
+}
 
 /* Brand logos (skills, contact): colour per theme, computed by logoColor into the inline
    --logo-dark / --logo-light. Same theme selectors as the palette above. */

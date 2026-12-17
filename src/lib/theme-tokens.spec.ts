@@ -54,6 +54,12 @@ describe('theme tokens (src/app.css)', () => {
 			for (const name of ['--bg', '--band', '--surface', '--brand-card'])
 				expect(grounds, name).toContain(t[name]);
 	});
+	it('rings a focused card in a colour that shows on the band around it (3:1)', () => {
+		const rule = css.match(/\.tone-card:focus-visible \{\s*outline-color: var\((--[\w-]+)\);/);
+		const ring = rule?.[1] ?? '--accent';
+		for (const t of [dark, light, noJsLight])
+			expect(contrastRatio(t[ring], t['--brand'])).toBeGreaterThanOrEqual(3);
+	});
 	it.each([
 		['--text', '--bg'],
 		['--text', '--band'],
