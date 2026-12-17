@@ -12,8 +12,8 @@ import {
 describe('periodPoints', () => {
 	it('gives each end of a range its text and machine-readable date', () => {
 		expect(periodPoints('2025-07', '2026-01', 'en', 'Present')).toEqual([
-			{ text: 'Jul 2025', datetime: '2025-07' },
-			{ text: 'Jan 2026', datetime: '2026-01' }
+			{ text: 'July 2025', datetime: '2025-07' },
+			{ text: 'January 2026', datetime: '2026-01' }
 		]);
 	});
 	it.each(['Pacific/Kiritimati', 'Pacific/Pago_Pago'])(
@@ -24,8 +24,8 @@ describe('periodPoints', () => {
 			try {
 				expect(new Date(2024, 0, 1).getTimezoneOffset(), 'TZ did not apply').not.toBe(0);
 				expect(periodPoints('2024-01', '2024-12', 'en', 'Present').map((p) => p.text)).toEqual([
-					'Jan 2024',
-					'Dec 2024'
+					'January 2024',
+					'December 2024'
 				]);
 			} finally {
 				if (saved === undefined) delete process.env.TZ;
@@ -35,13 +35,13 @@ describe('periodPoints', () => {
 	);
 	it('formats months in French', () => {
 		expect(periodPoints('2025-07', '2026-01', 'fr', 'Aujourd’hui').map((p) => p.text)).toEqual([
-			'juil. 2025',
-			'janv. 2026'
+			'juillet 2025',
+			'janvier 2026'
 		]);
 	});
 	it('gives "present" no date', () => {
 		expect(periodPoints('2026-02', undefined, 'fr', 'Aujourd’hui')).toEqual([
-			{ text: 'févr. 2026', datetime: '2026-02' },
+			{ text: 'février 2026', datetime: '2026-02' },
 			{ text: 'Aujourd’hui' }
 		]);
 	});

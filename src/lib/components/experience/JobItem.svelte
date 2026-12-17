@@ -22,15 +22,15 @@
 
 <article class="job">
 	<p class="when">
-		<Period points={periodPoints(job.start, job.end, lang, t.present)} />
-		{#if job.internship || months}
-			<br /><span class="dur"
-				>{[job.internship ? t.internship : '', months].filter(Boolean).join(' · ')}</span
-			>
-		{/if}
+		<Period
+			points={periodPoints(job.start, job.end, lang, t.present)}
+			to={t.to}
+		/>{#if job.internship || months}<br /><span class="dur"
+				>{[job.internship ? t.internship : '', months].filter(Boolean).join(', ')}</span
+			>{/if}
 	</p>
 	<div class="what">
-		<h4>{job.role[lang]}</h4>
+		<h3>{job.role[lang]}</h3>
 		<p class="org">{job.company}</p>
 		<ul class="points">
 			{#each job.points as point, i (i)}
@@ -54,12 +54,11 @@
 				</button>
 			{/if}
 			<figure id={quoteId} class="quote" class:folded={ready.current && !open}>
-				<span class="mark" aria-hidden="true">“</span>
 				<blockquote>
-					<p>{job.quote.text[lang]}</p>
+					<p>{fill(t.quoted, { text: job.quote.text[lang] })}</p>
 				</blockquote>
 				<figcaption>
-					<strong>{job.quote.author}</strong> - {job.quote.role[lang]}
+					{job.quote.author}, {job.quote.role[lang]}
 					{#if job.quote.original !== lang}<span class="note">{t.translated}</span>{/if}
 				</figcaption>
 			</figure>
@@ -70,76 +69,61 @@
 <style>
 	.job {
 		display: grid;
-		grid-template-columns: 11.875rem minmax(0, 1fr);
-		gap: 0.5rem 2rem;
-		padding: 1.75rem 0;
-		border-bottom: 1px solid var(--rule);
+		grid-template-columns: 12.5rem minmax(0, 1fr);
+		gap: 0.75rem 2.5rem;
+		padding: 2.25rem 0;
+		border-top: 2px solid var(--rule);
 	}
 	.when {
 		margin: 0;
-		font-size: 0.9375rem;
-		font-weight: 500;
+		line-height: 1.5;
 		color: var(--muted);
+	}
+	.when::first-letter {
+		text-transform: uppercase;
 	}
 	.what {
 		min-width: 0;
 	}
-	h4 {
+	h3 {
 		margin: 0;
-		font-size: 1.5rem;
-		font-weight: 600;
-		line-height: 1.25;
+		font-size: 2rem;
 	}
 	.org {
-		margin: 0.125rem 0 0.75rem;
+		margin: 0.375rem 0 0;
+		font-size: 1.25rem;
 		font-weight: 600;
 		color: var(--accent);
 	}
 	.points {
-		margin: 0 0 0.875rem;
+		max-width: 46em;
+		margin: 1rem 0 1.125rem;
 		padding-left: 1.25rem;
-		color: var(--body);
+		list-style: disc;
 	}
 	.points li + li {
-		margin-top: 0.25rem;
+		margin-top: 0.5rem;
 	}
 	.quote {
-		display: grid;
-		grid-template-columns: 2.25rem minmax(0, 1fr);
-		gap: 0.5rem;
-		margin: 1.25rem 0 0;
-		padding: 1.25rem 1.5rem 1.25rem 1rem;
-		background: var(--surface);
-		border: 2px solid var(--border);
-		border-radius: var(--radius);
-	}
-	.mark {
-		grid-row: span 2;
-		font-size: 3.25rem;
-		line-height: 0.8;
-		font-weight: 600;
-		color: var(--accent);
-	}
-	blockquote,
-	figcaption {
-		grid-column: 2;
-		min-width: 0;
+		margin: 1.5rem 0 0;
+		padding: 1.5rem 1.75rem;
+		background: var(--band);
+		border-radius: var(--radius-lg);
 	}
 	blockquote {
 		margin: 0;
 	}
 	blockquote p {
 		margin: 0;
-		font-size: 1.0625rem;
-		line-height: 1.55;
+		font-family: var(--font-title);
+		font-size: 1.3125rem;
+		font-weight: 500;
+		line-height: 1.4;
 	}
 	figcaption {
-		margin-top: 0.125rem;
-		font-size: 0.9375rem;
+		margin-top: 0.75rem;
+		font-size: 1rem;
 		color: var(--muted);
-	}
-	figcaption strong {
-		color: var(--text);
 	}
 	.note {
 		display: block;
@@ -161,11 +145,11 @@
 			display: none;
 		}
 		.dur::before {
-			content: ' · ';
+			content: ', ';
 		}
-		h4 {
+		h3 {
 			margin-top: 0.25rem;
-			font-size: 1.25rem;
+			font-size: 1.5rem;
 		}
 		.org {
 			margin: 0 0 0.625rem;
@@ -185,8 +169,8 @@
 			min-height: 3rem;
 			margin-top: 0.75rem;
 			padding: 0 0.875rem;
-			background: var(--surface);
-			border: 1.5px solid var(--border);
+			background: var(--band);
+			border: 0;
 			border-radius: var(--radius);
 			color: var(--text);
 			font: inherit;
@@ -194,9 +178,6 @@
 			font-weight: 600;
 			text-align: left;
 			cursor: pointer;
-		}
-		.rec:hover {
-			border-color: var(--text);
 		}
 		.rec-mark {
 			height: 1.25rem;
@@ -209,21 +190,18 @@
 			flex: 1;
 		}
 		.quote {
-			display: block;
 			margin: 0.5rem 0 0;
 			padding: 1rem;
-			border-width: 1.5px;
 		}
-		.quote.folded,
-		.mark {
+		.quote.folded {
 			display: none;
 		}
 		blockquote p {
-			font-size: 0.9375rem;
+			font-size: 1.0625rem;
 		}
 		figcaption {
 			margin-top: 0.5rem;
-			font-size: 0.8125rem;
+			font-size: 0.9375rem;
 		}
 	}
 </style>

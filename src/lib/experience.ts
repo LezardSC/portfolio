@@ -1,3 +1,4 @@
+import { fill, plural, type Plural } from '$lib/i18n/format';
 import type { Lang, Localized } from '$lib/i18n/lang';
 
 /** 'YYYY-MM' */
@@ -35,8 +36,8 @@ export type Education = {
 	start?: Year;
 	end: Year;
 	points: Localized[];
-	/** Certificate URL; adds a "View certificate" link under the entry. */
-	link?: string;
+	/** Certificate: its address and the text of the button that opens it. */
+	link?: { url: string; label: Localized };
 };
 
 export const MEDALS = [1, 2, 3] as const;
@@ -44,9 +45,9 @@ export type Medal = (typeof MEDALS)[number];
 
 export type Hackathon = {
 	medal: Medal;
-	/** Short name for the Hackathons list and project card tooltips (an acronym when the full name is long). */
+	/** Short name, for the project card tooltips (an acronym when the full name is long). */
 	event: string;
-	/** Full name when `event` is an acronym; shown as its tooltip. */
+	/** Full name when `event` is an acronym; the Hackathons list shows it. */
 	fullName?: string;
 	date: Month;
 	/** Project name, or a description when it has no name. */
@@ -55,11 +56,11 @@ export type Hackathon = {
 	projectId?: string;
 };
 
-/** 'YYYY' stays as is; 'YYYY-MM' becomes "Jul 2025" / "juil. 2025". UTC, so the month never shifts. */
+/** 'YYYY' stays as is; 'YYYY-MM' becomes "July 2025" / "juillet 2025". UTC, so the month never shifts. */
 function formatPoint(point: string, lang: Lang): string {
 	if (/^\d{4}$/.test(point)) return point;
 	const [year, month] = point.split('-').map(Number);
-	return new Intl.DateTimeFormat(lang, { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(
+	return new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
 		new Date(Date.UTC(year, month - 1))
 	);
 }
@@ -90,6 +91,17 @@ export function newestFirst<T extends { start?: string; end?: string }>(items: r
 
 export function hackathonsNewestFirst(list: readonly Hackathon[]): Hackathon[] {
 	return [...list].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** "Five hackathon podiums": the count in words up to nine, in digits above. */
+export function hackathonsHeading(
+	n: number,
+	lang: Lang,
+	t: { numbers: readonly string[]; hackathonsTitle: Plural }
+): string {
+	const { one, other } = t.hackathonsTitle;
+	const count = t.numbers[n - 1] ?? String(n);
+	return plural(n, { one: fill(one, { n: count }), other: fill(other, { n: count }) }, lang);
 }
 
 /** A project's hackathon results, best first: by medal, then newest. */

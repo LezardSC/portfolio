@@ -95,7 +95,11 @@ export const EDUCATION = typeset<Education[]>([
 				en: 'RNCP level 6 (Bachelor’s level): software solutions designer-developer, web & mobile',
 				fr: 'Titre RNCP niveau 6 (Bac+3) : concepteur développeur de solutions informatiques, web et mobile'
 			}
-		]
+		],
+		link: {
+			url: 'https://www.credly.com/badges/fb1f7490-be1c-4fd0-b208-ec2de1b024f4',
+			label: { en: 'View the RNCP 7 certificate', fr: 'Voir le certificat RNCP 7' }
+		}
 	},
 	{
 		school: 'Harvard',
@@ -104,8 +108,16 @@ export const EDUCATION = typeset<Education[]>([
 			fr: 'CS50’s Introduction to Computer Science'
 		},
 		end: '2024',
-		points: [],
-		link: 'https://certificates.cs50.io/b9c16727-3912-4e88-ac47-07ed9a982bc5.pdf?size=letter'
+		points: [
+			{
+				en: 'Harvard’s introductory computer science course.',
+				fr: 'Le cours d’introduction à l’informatique de Harvard.'
+			}
+		],
+		link: {
+			url: 'https://certificates.cs50.io/b9c16727-3912-4e88-ac47-07ed9a982bc5.pdf?size=letter',
+			label: { en: 'View the CS50 certificate', fr: 'Voir le certificat CS50' }
+		}
 	}
 ]);
 

@@ -45,8 +45,10 @@ export const ICONS = {
 	/** Chevrons of the phone disclosures (closed, open). */
 	chevronDown: 'M6 9l6 6 6-6',
 	chevronUp: 'M6 15l6-6 6 6',
-	/** Arrow pointing down ("See projects"). */
-	arrowDown: 'M12 5v14M5 12l7 7 7-7',
+	/** Arrow out of the page (a link that opens elsewhere). */
+	arrowOut: 'M7 17L17 7M8 7h9v9',
+	/** Arrow onto a tray (the CV file). */
+	download: 'M12 4v12M6 11l6 6 6-6M5 21h14',
 	/** Page with a folded corner and two lines (CV). */
 	document: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6',
 	/** Envelope (e-mail). */
