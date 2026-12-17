@@ -99,4 +99,11 @@
 			font-size: 0.9375rem;
 		}
 	}
+	/* Without its background, the icon would be white on white. */
+	@media print {
+		.icon.win {
+			background: none;
+			color: var(--on-brand-soft);
+		}
+	}
 </style>

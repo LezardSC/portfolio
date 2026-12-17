@@ -22,7 +22,7 @@ export type Job = {
 	/** Shorter company name for the hero's "Latest role" (defaults to `company`). */
 	companyShort?: string;
 	start: Month;
-	/** No end = ongoing, shown as "Present". */
+	/** No end = ongoing, shown as "Since February 2026". */
 	end?: Month;
 	internship: boolean;
 	points: Localized[];
@@ -65,20 +65,20 @@ function formatPoint(point: string, lang: Lang): string {
 	);
 }
 
-/** One end of a period: display text, plus a `<time datetime>` value unless it is "present". */
-export type PeriodPoint = { text: string; datetime?: string };
+/** One end of a period: its text and `<time datetime>` value, after an optional word ("Since"). */
+export type PeriodPoint = { text: string; datetime: string; lead?: string };
 
-/** The one or two ends of a period, in order; a missing end reads as `present`. */
+/** The one or two ends of a period, in order; an ongoing one is its start after the word `since`. */
 export function periodPoints(
 	start: string | undefined,
 	end: string | undefined,
 	lang: Lang,
-	present: string
+	since: string
 ): PeriodPoint[] {
-	const to: PeriodPoint =
-		end === undefined ? { text: present } : { text: formatPoint(end, lang), datetime: end };
-	if (start === undefined || start === end) return [to];
-	return [{ text: formatPoint(start, lang), datetime: start }, to];
+	const point = (date: string) => ({ text: formatPoint(date, lang), datetime: date });
+	if (end === undefined) return start === undefined ? [] : [{ lead: since, ...point(start) }];
+	if (start === undefined || start === end) return [point(end)];
+	return [point(start), point(end)];
 }
 
 /** Newest first: by end (no end = ongoing = newest), then by start. For 'YYYY' or 'YYYY-MM' dates. */

@@ -11,7 +11,7 @@ import {
 
 describe('periodPoints', () => {
 	it('gives each end of a range its text and machine-readable date', () => {
-		expect(periodPoints('2025-07', '2026-01', 'en', 'Present')).toEqual([
+		expect(periodPoints('2025-07', '2026-01', 'en', 'Since')).toEqual([
 			{ text: 'July 2025', datetime: '2025-07' },
 			{ text: 'January 2026', datetime: '2026-01' }
 		]);
@@ -23,7 +23,7 @@ describe('periodPoints', () => {
 			process.env.TZ = tz; // Node applies a TZ change immediately
 			try {
 				expect(new Date(2024, 0, 1).getTimezoneOffset(), 'TZ did not apply').not.toBe(0);
-				expect(periodPoints('2024-01', '2024-12', 'en', 'Present').map((p) => p.text)).toEqual([
+				expect(periodPoints('2024-01', '2024-12', 'en', 'Since').map((p) => p.text)).toEqual([
 					'January 2024',
 					'December 2024'
 				]);
@@ -34,22 +34,21 @@ describe('periodPoints', () => {
 		}
 	);
 	it('formats months in French', () => {
-		expect(periodPoints('2025-07', '2026-01', 'fr', 'Aujourd’hui').map((p) => p.text)).toEqual([
+		expect(periodPoints('2025-07', '2026-01', 'fr', 'Depuis').map((p) => p.text)).toEqual([
 			'juillet 2025',
 			'janvier 2026'
 		]);
 	});
-	it('gives "present" no date', () => {
-		expect(periodPoints('2026-02', undefined, 'fr', 'Aujourd’hui')).toEqual([
-			{ text: 'février 2026', datetime: '2026-02' },
-			{ text: 'Aujourd’hui' }
+	it('reads an ongoing period as "since" its start', () => {
+		expect(periodPoints('2026-02', undefined, 'fr', 'Depuis')).toEqual([
+			{ lead: 'Depuis', text: 'février 2026', datetime: '2026-02' }
 		]);
 	});
 	it('collapses to one point when there is no start or start equals end', () => {
-		expect(periodPoints(undefined, '2024', 'en', 'Present')).toEqual([
+		expect(periodPoints(undefined, '2024', 'en', 'Since')).toEqual([
 			{ text: '2024', datetime: '2024' }
 		]);
-		expect(periodPoints('2024', '2024', 'en', 'Present')).toEqual([
+		expect(periodPoints('2024', '2024', 'en', 'Since')).toEqual([
 			{ text: '2024', datetime: '2024' }
 		]);
 	});

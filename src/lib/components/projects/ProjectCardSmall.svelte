@@ -3,7 +3,7 @@
 	import { HACKATHONS } from '$lib/data/experience';
 	import { projectResults } from '$lib/experience';
 	import type { Dict, Lang } from '$lib/i18n';
-	import { mainDomain, primaryLink, projectMeta, type Project } from '$lib/projects';
+	import { mainDomain, primaryLink, projectMeta, titleParts, type Project } from '$lib/projects';
 	import Icon from '../Icon.svelte';
 	import ProjectLinks from './ProjectLinks.svelte';
 	import ProjectMedia from './ProjectMedia.svelte';
@@ -18,6 +18,10 @@
 	const results = $derived(projectResults(project.id, HACKATHONS));
 </script>
 
+{#snippet title()}
+	{#each titleParts(project.title) as part, i (i)}{#if i > 0}<wbr />{/if}{part}{/each}
+{/snippet}
+
 <article class="card" style:--dc={domain.color}>
 	<ProjectMedia {project} still />
 	<!-- Icon, label and context: phones only (CSS). -->
@@ -26,9 +30,9 @@
 	<div class="head">
 		<h4>
 			{#if href}
-				<a {href} target="_blank" rel="noopener noreferrer">{project.title}</a>
+				<a {href} target="_blank" rel="noopener noreferrer">{@render title()}</a>
 			{:else}
-				{project.title}
+				{@render title()}
 			{/if}
 		</h4>
 		<ResultMedals {results} {t} />

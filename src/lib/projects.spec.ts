@@ -11,6 +11,7 @@ import {
 	shouldPlayVideo,
 	sortProjects,
 	splitProjects,
+	titleParts,
 	visibleProjects,
 	type Project
 } from './projects';
@@ -248,5 +249,12 @@ describe('projectMeta', () => {
 				context: 'Professionnel'
 			})
 		).toBe('IA, 2025, Sogeti (Capgemini)');
+	});
+});
+
+describe('titleParts', () => {
+	it('splits after each underscore, where a long title may wrap', () => {
+		expect(titleParts('ft_linear_regression')).toEqual(['ft_', 'linear_', 'regression']);
+		expect(titleParts('Cross-Emu')).toEqual(['Cross-Emu']);
 	});
 });

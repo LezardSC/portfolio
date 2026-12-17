@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { DOMAIN_IDS, DOMAINS } from './data/categories';
-import { contrastRatio } from './color';
+import { contrastRatio, MIN_LOGO_CONTRAST } from './color';
+import { CONTACT_BRANDS } from './data/contact-icons';
 import { CARD_BG, LOGO_GROUNDS, THEME_BAR, THEME_BG } from './theme';
 
 const read = (path: string) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8');
@@ -20,6 +21,7 @@ function tokens(selector: string): Record<string, string> {
 }
 const dark = tokens(':root {');
 const light = tokens(":root[data-theme='light'] {");
+const print = tokens(':root:root:root {');
 const noJsLight = tokens(':root:not([data-theme]) {');
 
 /** CSS color-mix(in srgb, a w, b) for #rrggbb colours; `w` from 0 to 1. */
@@ -53,6 +55,19 @@ describe('theme tokens (src/app.css)', () => {
 		] as const)
 			for (const name of ['--bg', '--band', '--surface', '--brand-card'])
 				expect(grounds, name).toContain(t[name]);
+	});
+	it('keeps the Malt logo visible on its own tile', () => {
+		const { hex } = CONTACT_BRANDS.malt;
+		for (const t of [dark, light, noJsLight])
+			expect(contrastRatio(hex, t['--malt-tile'])).toBeGreaterThanOrEqual(MIN_LOGO_CONTRAST);
+	});
+	it('prints every text colour readable on white paper, whatever the theme', () => {
+		const texts = Object.keys(dark).filter((k) =>
+			/^--(text|body|muted|accent|on-brand|on-brand-soft|on-photo.*)$/.test(k)
+		);
+		expect(texts.length).toBeGreaterThan(10);
+		for (const name of texts)
+			expect(contrastRatio(print[name], '#ffffff'), name).toBeGreaterThanOrEqual(4.5);
 	});
 	it('rings a focused card in a colour that shows on the band around it (3:1)', () => {
 		const rule = css.match(/\.tone-card:focus-visible \{\s*outline-color: var\((--[\w-]+)\);/);

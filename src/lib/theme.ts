@@ -10,7 +10,8 @@ export const THEME_BAR = { dark: '#4a0d24', light: '#6d1233' } as const;
 /** Card ground per theme. Equal to `--surface` in src/app.css (theme-tokens.spec.ts). */
 export const CARD_BG = { dark: '#3a1623', light: '#ffffff' } as const;
 
-/** Every colour a brand logo may sit on: the page, the tinted bands and the cards. */
+/** The grounds a brand logo may sit on: the page, the tinted bands and the cards. The Malt logo's
+	own tile is checked apart (theme-tokens.spec.ts): the other logos never sit on it. */
 export const LOGO_GROUNDS = {
 	dark: ['#1d0a11', '#2b101a', '#3a1623'],
 	light: ['#ffffff', '#ffdfe5']

@@ -23,7 +23,7 @@
 <article class="job">
 	<p class="when">
 		<Period
-			points={periodPoints(job.start, job.end, lang, t.present)}
+			points={periodPoints(job.start, job.end, lang, t.since)}
 			to={t.to}
 		/>{#if job.internship || months}<br /><span class="dur"
 				>{[job.internship ? t.internship : '', months].filter(Boolean).join(', ')}</span

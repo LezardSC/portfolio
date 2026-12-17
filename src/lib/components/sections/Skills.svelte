@@ -292,6 +292,10 @@
 			display: block;
 			content-visibility: visible;
 		}
+		[aria-expanded='true'] .ic {
+			background: none;
+			color: var(--accent);
+		}
 	}
 	/* Phone: an accordion (one group open at a time) instead of the tabs. */
 	@media (width < 48rem) {

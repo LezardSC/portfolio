@@ -82,7 +82,8 @@ export const fr: Dict = {
 		/** Between the two ends of a period. */
 		to: 'à',
 		quoted: '«\u00a0{text}\u00a0»',
-		present: 'Aujourd’hui',
+		/** Before the start of a job that has no end. */
+		since: 'Depuis',
 		internship: 'Stage',
 		translated: '(traduit de l’anglais)',
 		recommendation: 'Recommandation - {name}',

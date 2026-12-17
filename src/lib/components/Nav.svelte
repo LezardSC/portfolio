@@ -223,4 +223,10 @@
 			padding: 0 0.75rem;
 		}
 	}
+	/* Fixed, it would cover the top of every printed page. */
+	@media print {
+		.nav {
+			display: none;
+		}
+	}
 </style>
