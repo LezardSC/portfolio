@@ -31,7 +31,7 @@ describe('plural', () => {
 	});
 	it('reads the real hackathons heading with one podium', () => {
 		expect(plural(1, en.experience.hackathonsTitle, 'en')).toBe('1 hackathon podium');
-		expect(plural(1, fr.experience.hackathonsTitle, 'fr')).toBe('Hackathons - 1 podium');
-		expect(plural(5, en.experience.hackathonsTitle, 'en')).toBe('Hackathons - 5 podiums');
+		expect(plural(1, fr.experience.hackathonsTitle, 'fr')).toBe('1 podium en hackathon');
+		expect(plural(5, en.experience.hackathonsTitle, 'en')).toBe('5 hackathon podiums');
 	});
 });
