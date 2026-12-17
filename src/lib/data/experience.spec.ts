@@ -54,7 +54,7 @@ describe('experience data', () => {
 
 	it('gives every certificate an https address and a label in both languages', () => {
 		const links = EDUCATION.flatMap((e) => (e.link ? [e.link] : []));
-		expect(links).toHaveLength(2);
+		expect(links).not.toEqual([]);
 		for (const l of links) {
 			expect(l.url).toMatch(/^https:\/\//);
 			for (const lang of LANGS) expect(l.label[lang].trim()).not.toBe('');

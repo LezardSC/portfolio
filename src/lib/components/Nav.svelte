@@ -150,6 +150,10 @@
 		color: var(--text);
 		text-decoration: none;
 	}
+	/* Inside the link: the scrollable row would clip a ring drawn outside. */
+	nav a:focus-visible {
+		outline-offset: -2px;
+	}
 	nav a:hover {
 		color: var(--accent);
 	}

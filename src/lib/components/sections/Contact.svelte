@@ -304,7 +304,7 @@
 			inset: 0;
 		}
 		.malt:has(.malt-cta:focus-visible) {
-			outline: 2px solid var(--accent);
+			outline: 2px solid var(--on-brand-soft);
 			outline-offset: 2px;
 		}
 		.malt-cta:focus-visible {

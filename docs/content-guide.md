@@ -13,7 +13,7 @@ Each recipe gives the file, a snippet to copy, and what to check.
 | `src/lib/data/skill-icons.ts` | Hand-made skill logos (when simple-icons has none) |
 | `src/lib/data/icons.ts` | Line icons: domains, skill groups and the interface (briefcase, medal, chevrons…) |
 | `src/lib/data/experience.ts` | Jobs, education and certificates, hackathon results |
-| `src/lib/data/profile.ts` | Name, role, pitch, About paragraphs, "At a glance", links, CV and photo paths |
+| `src/lib/data/profile.ts` | Name, role, pitch, About paragraphs, facts under the hero, links, CV and photo paths |
 | `static/` | CV PDFs, the photo, project images and videos (`static/projects/`) |
 | `src/lib/i18n/en.ts`, `fr.ts` | Interface text only (buttons, headings): not content |
 
@@ -119,7 +119,7 @@ media: { kind: 'video', src: '…/demo.mp4', poster: '…/poster.webp', phone: '
 
 - **Desktop:** every card shows the media in a 16:9 frame at the top (the project's name on burgundy when it has none). Small cards only show a video's poster. On the big cards a video plays muted and looped while it's on screen; visitors who ask for reduced motion see the poster.
 - **Phones:** never play videos. The card's background is the `phone` image if there is one, otherwise the image or poster, blurred and darkened under the text. The text sits in the bottom part of the card, so choose a phone image whose interesting part is in the top half. Desktop never downloads the phone image.
-- Small cards (beyond the first 6) show no media.
+- **Phones:** small cards (beyond the first 6) show no media.
 - Formats: images `.jpg`, `.jpeg`, `.png` or `.webp` (`.webp` is smallest); videos `.mp4`.
 
 ### Preparing files with ffmpeg
@@ -315,7 +315,7 @@ The "Five hackathon podiums" heading and the hero's "2 wins, 5 podiums" count th
 
 ---
 
-## Profile, About and "At a glance"
+## Profile, About and hero facts
 
 In `src/lib/data/profile.ts`.
 
