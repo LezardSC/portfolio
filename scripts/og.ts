@@ -15,7 +15,7 @@ const vite = await createServer({
 	appType: 'custom',
 	logLevel: 'error'
 });
-const [{ PROFILE }, { LANGS }, { THEME_BG }] = await Promise.all([
+const [{ PROFILE }, { LANGS }, { THEME_BAR }] = await Promise.all([
 	vite.ssrLoadModule('/src/lib/data/profile.ts') as Promise<
 		typeof import('../src/lib/data/profile.ts')
 	>,
@@ -24,26 +24,28 @@ const [{ PROFILE }, { LANGS }, { THEME_BG }] = await Promise.all([
 ]);
 await vite.close();
 
-const font = readFileSync(
-	'node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2'
-).toString('base64');
+const woff2 = (file: string) =>
+	`url(data:font/woff2;base64,${readFileSync(`node_modules/${file}`).toString('base64')}) format('woff2')`;
+const titleFont = woff2('@fontsource/zilla-slab/files/zilla-slab-latin-600-normal.woff2');
+const textFont = woff2(
+	'@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2'
+);
 const favicon = readFileSync('static/favicon.svg', 'utf8');
 const svgData = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 
-const FONT_CSS = `@font-face{font-family:S;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:400 900}
-*{margin:0;box-sizing:border-box}body{font-family:S,sans-serif}`;
+const FONT_CSS = `@font-face{font-family:Title;src:${titleFont};font-weight:600}
+@font-face{font-family:Text;src:${textFont};font-weight:200 900}
+*{margin:0;box-sizing:border-box}body{font-family:Text,sans-serif}`;
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-/** Text and accent colours: the light --text and --accent of src/app.css. */
+/** The hero's look: the light --brand, --on-brand and --on-brand-soft of src/app.css. */
 function ogHtml(lang: Lang): string {
+	const name = PROFILE.name.split(' ').map(esc).join('<br>');
 	return `<!doctype html><html><head><style>${FONT_CSS}</style></head><body>
-<div style="width:1200px;height:630px;background:${THEME_BG.light};color:#141412;padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between">
-  <img src="${svgData(favicon)}" width="72" height="72" alt="">
-  <div>
-    <div style="font-size:118px;font-weight:900;line-height:.9;letter-spacing:-.055em;white-space:nowrap">${esc(PROFILE.name)}<span style="color:#C2391B">.</span></div>
-    <div style="margin-top:32px;padding-top:28px;border-top:4px solid #141412;font-size:40px;font-weight:800;color:#C2391B">${esc(PROFILE.role[lang])}</div>
-  </div>
+<div style="width:1200px;height:630px;background:${THEME_BAR.light};color:#ffffff;padding:72px 80px;display:flex;flex-direction:column;justify-content:center">
+  <div style="font-family:Title;font-size:168px;font-weight:600;line-height:.94;letter-spacing:-.025em">${name}</div>
+  <div style="margin-top:44px;font-size:44px;font-weight:600;color:#ffc9d3">${esc(PROFILE.role[lang])}</div>
 </div></body></html>`;
 }
 
