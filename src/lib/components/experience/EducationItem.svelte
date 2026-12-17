@@ -1,6 +1,8 @@
 <script lang="ts">
+	import { ICONS } from '$lib/data/icons';
 	import type { Dict, Lang } from '$lib/i18n';
 	import { periodPoints, type Education } from '$lib/experience';
+	import Icon from '../Icon.svelte';
 	import Period from './Period.svelte';
 
 	let {
@@ -12,102 +14,76 @@
 </script>
 
 <article class="edu">
-	<p class="when"><Period points={periodPoints(item.start, item.end, lang, t.present)} /></p>
-	<div class="name">
-		<h4>{item.school}</h4>
-		<p class="title">{item.title[lang]}</p>
-	</div>
-	{#if item.points.length > 0}
-		<ul class="points" role="list">
-			{#each item.points as point, i (i)}
-				<li>{point[lang]}</li>
-			{/each}
-		</ul>
-	{/if}
+	<p class="when">
+		<Period points={periodPoints(item.start, item.end, lang, t.present)} to={t.to} />
+	</p>
+	<h4>{item.school}</h4>
+	<p class="title">{item.title[lang]}</p>
+	{#each item.points as point, i (i)}
+		<p class="point">{point[lang]}</p>
+	{/each}
 	{#if item.link}
-		<a class="cert" href={item.link} target="_blank" rel="noopener noreferrer"
-			>{t.certificate} <span aria-hidden="true">↗</span> <span class="sr-only">{newTab}</span></a
-		>
+		<p class="cert">
+			<a class="btn" href={item.link.url} target="_blank" rel="noopener noreferrer"
+				>{item.link.label[lang]}
+				<Icon path={ICONS.arrowOut} size={18} stroke={2.2} />
+				<span class="sr-only">{newTab}</span></a
+			>
+		</p>
 	{/if}
 </article>
 
 <style>
 	.edu {
-		padding: 1.125rem 0;
-		border-bottom: 1px solid var(--rule);
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		height: 100%;
+		padding: 1.75rem 2rem 2rem;
+		background: var(--surface);
+		border: 2px solid var(--rule);
+		border-radius: var(--radius-lg);
+	}
+	p {
+		margin: 0;
 	}
 	.when {
-		margin: 0;
-		font-size: 0.875rem;
-		font-weight: 500;
 		color: var(--muted);
 	}
 	h4 {
-		margin: 0;
-		font-size: 1.25rem;
-		font-weight: 600;
+		margin: 0.25rem 0 0;
+		font-size: 2rem;
 	}
 	.title {
-		margin: 0;
+		margin-top: 0.375rem;
+		font-size: 1.25rem;
 		font-weight: 600;
-	}
-	.points {
-		margin: 0.25rem 0 0;
-		padding: 0;
-		list-style: none;
-		font-size: 1rem;
-		color: var(--body);
-	}
-	.cert {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem;
-		min-height: 2.25rem;
-		font-size: 0.9375rem;
-		font-weight: 600;
-		color: var(--text);
-	}
-	.cert:hover {
 		color: var(--accent);
 	}
-	/* Phone: school and diploma on one line, then one detail per line and the certificate link. */
+	.point {
+		margin-top: 0.625rem;
+	}
+	.title + .point {
+		margin-top: 1rem;
+	}
+	/* At the bottom of the card, so the buttons of a row line up. */
+	.cert {
+		margin-top: auto;
+		padding-top: 1.5rem;
+	}
 	@media (width < 48rem) {
 		.edu {
-			padding: 0.75rem 0;
-		}
-		.when {
-			font-size: 0.8125rem;
-		}
-		.name {
-			line-height: 1.35;
-		}
-		h4,
-		.title {
-			display: inline;
+			padding: 1.125rem;
 		}
 		h4 {
-			font-size: 1.125rem;
+			font-size: 1.5rem;
 		}
 		.title {
-			font-size: 0.9375rem;
-			font-weight: 600;
-			color: var(--body);
+			font-size: 1.0625rem;
 		}
-		.title::before {
-			content: ' · ';
-		}
-		.points {
-			margin-top: 0.125rem;
-			font-size: 0.875rem;
-			line-height: 1.45;
-			color: var(--muted);
-		}
-		.points li + li {
-			margin-top: 0.125rem;
-		}
-		.cert {
-			min-height: 2.75rem;
-			font-size: 0.875rem;
+		.point {
+			font-size: 1rem;
 		}
 	}
 </style>

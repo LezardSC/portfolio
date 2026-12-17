@@ -42,7 +42,7 @@ export const fr: Dict = {
 	sections: {
 		projects: 'Projets',
 		skills: 'Compétences',
-		experience: 'Expérience & Formation',
+		experience: 'Parcours',
 		contact: 'Contact'
 	},
 	projects: {
@@ -75,19 +75,19 @@ export const fr: Dict = {
 		tabsLabel: 'Domaines de compétences'
 	},
 	experience: {
-		work: 'Expérience',
 		education: 'Formation',
-		hackathonsTitle: {
-			one: 'Hackathons - {n}\u00a0podium',
-			other: 'Hackathons - {n}\u00a0podiums'
-		},
+		/** Counts in words, for the hackathons title. */
+		numbers: ['Un', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf'],
+		hackathonsTitle: { one: '{n} podium en hackathon', other: '{n} podiums en hackathon' },
+		/** Between the two ends of a period. */
+		to: 'à',
+		quoted: '«\u00a0{text}\u00a0»',
 		present: 'Aujourd’hui',
 		internship: 'Stage',
 		translated: '(traduit de l’anglais)',
 		recommendation: 'Recommandation - {name}',
 		results: { 1: 'Vainqueur', 2: '2e place', 3: '3e place' },
-		months: { one: '{n}\u00a0mois', other: '{n}\u00a0mois' },
-		certificate: 'Voir le certificat'
+		months: { one: '{n}\u00a0mois', other: '{n}\u00a0mois' }
 	},
 	contact: {
 		intro: 'Ouvert aux opportunités. Le plus rapide pour me joindre, c’est l’e-mail.',

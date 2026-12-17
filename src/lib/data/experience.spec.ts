@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LANGS } from '$lib/i18n/lang';
-import { MEDALS } from '$lib/experience';
+import { dicts } from '$lib/i18n';
+import { hackathonsHeading, MEDALS } from '$lib/experience';
 import { localize } from '$lib/i18n/lang';
 import { EDUCATION, HACKATHONS, JOBS } from './experience';
 import { ALL_PROJECTS } from './projects';
@@ -51,8 +52,13 @@ describe('experience data', () => {
 			if (h.projectId !== undefined) expect(shown.has(h.projectId), h.event).toBe(true);
 	});
 
-	it('uses https for every link', () => {
-		for (const e of EDUCATION) if (e.link) expect(e.link, e.school).toMatch(/^https:\/\//);
+	it('gives every certificate an https address and a label in both languages', () => {
+		const links = EDUCATION.flatMap((e) => (e.link ? [e.link] : []));
+		expect(links).toHaveLength(2);
+		for (const l of links) {
+			expect(l.url).toMatch(/^https:\/\//);
+			for (const lang of LANGS) expect(l.label[lang].trim()).not.toBe('');
+		}
 	});
 
 	it('has non-empty text in both languages', () => {
@@ -70,5 +76,16 @@ describe('experience data', () => {
 			];
 			expect(texts.filter((t) => t.trim() === '')).toEqual([]);
 		}
+	});
+});
+
+describe('hackathonsHeading', () => {
+	it.each([
+		['fr', 5, 'Cinq podiums en hackathon'],
+		['en', 5, 'Five hackathon podiums'],
+		['fr', 1, 'Un podium en hackathon'],
+		['en', 12, '12 hackathon podiums']
+	] as const)('titles the hackathons (%s, %i)', (lang, n, expected) => {
+		expect(hackathonsHeading(n, lang, dicts[lang].experience)).toBe(expected);
 	});
 });

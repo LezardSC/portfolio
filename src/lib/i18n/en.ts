@@ -47,7 +47,7 @@ export const en = {
 	sections: {
 		projects: 'Projects',
 		skills: 'Skills',
-		experience: 'Experience & Education',
+		experience: 'Experience',
 		contact: 'Contact'
 	} satisfies Record<Exclude<SectionId, 'about'>, string>,
 	projects: {
@@ -80,16 +80,19 @@ export const en = {
 		tabsLabel: 'Skill areas'
 	},
 	experience: {
-		work: 'Experience',
 		education: 'Education',
-		hackathonsTitle: { one: 'Hackathons - {n} podium', other: 'Hackathons - {n} podiums' },
+		/** Counts in words, for the hackathons title. */
+		numbers: ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'],
+		hackathonsTitle: { one: '{n} hackathon podium', other: '{n} hackathon podiums' },
+		/** Between the two ends of a period. */
+		to: 'to',
+		quoted: '“{text}”',
 		present: 'Present',
 		internship: 'Internship',
 		translated: '(translated from French)',
 		recommendation: 'Recommendation - {name}',
 		results: { 1: 'Winner', 2: '2nd place', 3: '3rd place' } satisfies Record<Medal, string>,
-		months: { one: '{n} month', other: '{n} months' },
-		certificate: 'View certificate'
+		months: { one: '{n} month', other: '{n} months' }
 	},
 	contact: {
 		intro: 'Open to opportunities. Email is the fastest way to reach me.',
